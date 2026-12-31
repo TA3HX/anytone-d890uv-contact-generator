@@ -32,6 +32,8 @@ anything yourself — just pick your region and import into the CPS.
 | `NX Digital Contact List - Turkey.csv` | NXDN contacts registered in Turkey |
 | `NX Digital Contact List - Europe.csv` | NXDN contacts registered in Europe |
 | `NX Digital Contact List - World.csv` | All NXDN contacts worldwide |
+| `countries/… - <Country>.csv` | One DMR and one NXDN file per country |
+| `countries.json` | Country codes, names and record counts |
 
 ## Requirements
 
@@ -121,3 +123,5 @@ radioid.net.
 ## Credits
 
 Developed by TA3HX (formerly TA3HRJ)
+
+Flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT, `assets/flags/LICENSE`)

@@ -1,6 +1,6 @@
 # HANDOFF
 
-Son güncelleme: 2026-11-01
+Son güncelleme: 2026-12-31
 
 ## Durum
 
@@ -324,6 +324,25 @@ soyad / şehir / bölge; ülke hiç görünmüyor, tek isimli kişide isimden so
   Metin düzenlemek için Edit aracı ya da `-Encoding utf8`.
 - **Yayında (2026-11-01, elle tetiklenen koşu 41277493697, `e865c10`):** canlıda 20 görselin
   hepsi yükleniyor (2000 px), ileri/geri ve TR metni çalışıyor.
+
+### 14. Ülkeye göre listeler (2026-12-31)
+
+**Ne yapıldı:** her ülke için ayrı DMR ve NXDN dosyası (`countries/`) ve dizini
+(`countries.json`: `{kod: [ad, DMR, NXDN]}`). radioid.net yazımları `countries.py` tablosuyla ISO
+koduna çevrilir; aynı ülkenin farklı yazımları tek listede toplanır. Sayfada bayraklı ve aramalı
+"Ülkeye göre listeler" bölümü var; `countries.json` yoksa bölüm gizli kalır.
+
+**Ölçülen (2026-12-31):** 186 ülke, 310 dosya. Ülke toplamları Dünya listesine eşit: DMR 321.311,
+NXDN 21.349. Tabloda olmayan yazım yok. `output/` yaklaşık iki katına çıktı (76 MB).
+
+**Türkiye:** bölge listesiyle aynı ölçüt kullanılır (MCC ya da ülke adı), iki satır aynı sayıyı verir.
+
+**Tuzak:** tabloda olmayan bir yazım üretimi durdurmaz, kayıt yalnız Dünya listesinde kalır ve koşu
+`WARNING: … missing from countries.py` yazar. Çözüm: yazımı `countries.py`'ye ekle. Yeni ülke
+eklenirse `assets/flags/` altına bayrağı da gerekir (test bunu arar).
+
+**Yayın:** sunucudaki yayın betiği `countries/` ve `countries.json`'u da kopyalıyor; `generate.yml`
+de öyle. Bayraklar flag-icons'tan (MIT, `assets/flags/LICENSE`).
 
 ## Ölçülen sonuç (2026-09-07 verisi)
 
