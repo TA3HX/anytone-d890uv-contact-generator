@@ -4,15 +4,19 @@ from __future__ import annotations
 import csv
 import io
 import json
+import re
 import shutil
 import sys
 import urllib.error
 import urllib.request
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
 from unidecode import unidecode
 
+import flagmap
+import provinces
 from countries import NAMES, SPELLINGS
 
 DMR_URL = "https://radioid.net/static/user.csv"
@@ -32,6 +36,11 @@ ABSOLUTE_FLOORS = {"dmr_world": 200_000, "nxdn_world": 10_000}
 
 NAME_MAX_LEN = 16
 OUTPUT_DIR = Path(__file__).parent / "output"
+HISTORY_SEED = Path(__file__).parent / "history_seed.json"
+
+# stats.json'daki sayılar; geçmiş serisindeki sıra da bu.
+STAT_KEYS = ("dmr_turkey", "dmr_europe", "dmr_world",
+             "nxdn_turkey", "nxdn_europe", "nxdn_world")
 
 # radioid.net'te aynı ülke birden çok yazımla geçiyor; hepsi burada olmak zorunda.
 # Karşılaştırma normalize edilerek yapılır (bkz. normalize_country).
@@ -386,6 +395,39 @@ def load_baseline() -> dict | None:
         return None
 
 
+def merge_history(baseline: dict | None, stats: dict, day: str) -> dict[str, list[int]]:
+    """Günlük sayılar {tarih: [altı sayı, STAT_KEYS sırasıyla]}.
+
+    Seri yayındaki stats.json'ın içinde taşınır; oraya ulaşılamazsa history_seed.json'dan
+    (Actions günlüklerinden kurtarılan ilk 89 gün) yeniden başlar.
+    """
+    history: dict[str, list[int]] = {}
+    try:
+        history.update(json.loads(HISTORY_SEED.read_text(encoding="utf-8")))
+    except (json.JSONDecodeError, OSError) as exc:
+        print(f"  Note: history seed unavailable ({exc})")
+    previous = (baseline or {}).get("history")
+    if isinstance(previous, dict):
+        history.update({d: v for d, v in previous.items()
+                        if isinstance(v, list) and len(v) == len(STAT_KEYS)})
+    history[day] = [stats[k] for k in STAT_KEYS]
+    return dict(sorted(history.items()))
+
+
+def province_counts(records: list[dict]) -> dict[str, int]:
+    """{plaka: kayıt}; ili anlaşılamayan kayıtlar sayılmaz."""
+    plates = (provinces.plate_of(r["city"]) for r in records)
+    return dict(sorted(Counter(p for p in plates if p).items()))
+
+
+def top_names(records: list[dict], limit: int = 8) -> list[list]:
+    """En sık ilk adlar [[ad, kişi], ...]; birden çok ID'si olan çağrı işareti bir kez sayılır."""
+    by_call = {r["callsign"]: r["name"] for r in records}
+    firsts = (name.split()[0] for name in by_call.values() if name.split())
+    counts = Counter(n for n in firsts if re.fullmatch(r"[A-Za-z]{2,}", n))
+    return [[n, c] for n, c in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]]
+
+
 def check_sanity(stats: dict, baseline: dict | None) -> list[str]:
     problems = []
     for key, floor in ABSOLUTE_FLOORS.items():
@@ -467,7 +509,8 @@ def main() -> None:
 
     # Kontrol yazmadan önce: bozuk indirme sağlam dosyaların üzerine yazmasın.
     print("\nChecking record counts...")
-    problems = check_sanity(stats, load_baseline())
+    baseline = load_baseline()
+    problems = check_sanity(stats, baseline)
     if problems:
         for p in problems:
             print(f"  FAIL: {p}")
@@ -495,10 +538,15 @@ def main() -> None:
 
     # Üretim tarihi de sayılarla aynı dosyada duruyor; sayfa ikisini tek istekte
     # aldığı için taze tarihin eski sayılarla eşleşmesi artık mümkün değil.
-    payload = dict(stats, generated_at=datetime.now(timezone.utc)
-                   .strftime("%Y-%m-%d %H:%M UTC"))
+    # Sayfadaki grafiklerin verisi de burada: ayrı dosya olsa yayın betiğine de eklemek gerekirdi.
+    now = datetime.now(timezone.utc)
+    payload = dict(stats, generated_at=now.strftime("%Y-%m-%d %H:%M UTC"),
+                   history=merge_history(baseline, stats, now.strftime("%Y-%m-%d")),
+                   flags=flagmap.layout({c: len(rs) for c, rs in dmr_by.items()}),
+                   provinces=province_counts(dmr_turkey),
+                   names={"tr": top_names(dmr_turkey), "world": top_names(dmr_records)})
     with open(OUTPUT_DIR / "stats.json", "w") as f:
-        json.dump(payload, f)
+        json.dump(payload, f, separators=(",", ":"))
 
     print("\nDone!")
 

@@ -7,7 +7,7 @@ Son güncelleme: 2026-12-31
 Üretim çalışıyor ve sağlıklı. Her gün radioid.net'ten altı bölge listesi ve ülke listeleri üretilip
 https://contacts.aprsagent.com adresinde yayınlanıyor (kesin saat yok, bkz. 8. iş);
 iş başarısız olursa `uretim-hatasi` etiketiyle issue açılıyor. Bozuk indirme mevcut çıktının
-üzerine yazamıyor. 119 test `generator.py`'den önce koşuyor.
+üzerine yazamıyor. 133 test `generator.py`'den önce koşuyor.
 
 Açık listede **yapılmayı bekleyen iş yok** — kalan tek madde bilinçli kararla beklemede
 (aşağıda gerekçesiyle). Yeni bir yön belirlenmeden buradan devam edilecek bir şey yok.
@@ -22,7 +22,10 @@ fark etmiyor. Sayfa kesin saat vaat etmediği için sorun değil, yeniden deneme
 Bu makinede `gh` yok; durum GitHub REST API'sinden anonim okunuyor:
 `Invoke-RestMethod https://api.github.com/repos/TA3HRJ/anytone-d890uv-contact-generator/actions/runs?per_page=10`.
 
-**Elle yayın (push yayın tetiklemez):** kullanıcının Chrome'unda GitHub oturumu açık;
+**Yayın (2026-12-28'den beri):** site kendi sunucusunda; push edilen `master` yaklaşık 10 dakikada
+kendiliğinden yayınlanıyor. Aşağıdaki elle yayın yalnız yedek GitHub Pages içindir.
+
+**Elle yayın (Pages, push tetiklemez):** kullanıcının Chrome'unda GitHub oturumu açık;
 Claude in Chrome ile Actions → Generate Contact Lists → Run workflow'a basılabiliyor.
 Desktop uygulamasının kendi tarayıcı panelinde oturum **yok** — "erişim yok" sanıp kullanıcıya
 bırakma, önce Chrome'u dene.
@@ -350,10 +353,32 @@ de öyle. Bayraklar flag-icons'tan (MIT, `assets/flags/LICENSE`).
 **Avrupa ve Dünya simgeleri (2026-12-31):** `assets/region-europe.webp` ve `assets/region-world.webp`,
 bayraklarla aynı ölçüde (96x72). flag-icons'tan değil, bu depo için çizildi.
 
-**Geçmiş sayılar (2026-12-31):** `stats.json` yalnız son üretimi tutar, günlük seri hiçbir yerde
-saklanmıyor. GitHub Actions günlükleri 90 gün durduğu için 2026-10-02'den itibaren 89 günün altı liste
-sayısı oradan okundu (eksik: 2026-12-02, 2026-12-15); seri şimdilik yalnız yerelde, `output/history.json`.
-Ülke sayıları günlüklerde yok.
+### 15. Sayfadaki istatistikler (2026-12-31)
+
+**Ne yapıldı:** bölge tablolarına "Sizde eksik" (1 hafta / 1 ay / 2 ay / 3 ay önceki listeye göre) ve
+"sığar mı" sütunları; sayfanın altına bayraklı dünya, il il Türkiye ve en sık ilk adlar.
+
+**Verinin yeri:** hepsi `stats.json` içinde (`history`, `flags`, `provinces`, `names`). Ayrı dosya
+bilerek yok: yayın betikleri dosyaları adıyla kopyalıyor, yeni dosya oraya da eklenmek zorunda kalırdı.
+
+**Geçmiş serisi:** `history` = `{tarih: [altı sayı]}`, sıra `STAT_KEYS`. Her koşu yayındaki (ya da
+yereldeki) `stats.json`'dan seriyi alır, bugünü ekler. **Serinin tek kopyası yayındaki dosyadır**; ona
+ulaşılamazsa `history_seed.json`'dan başlar ve aradaki günler kaybolur. Tohum, GitHub Actions
+günlüklerinden okunan 89 gün: 2026-10-02 – 2026-12-31 (eksik: 2026-12-02, 2026-12-15). Ülke ve il
+sayılarının geçmişi yok. Sayfa en çok 3 günlük boşluğu tolere eder, daha büyüğünde düğme kapanır.
+
+**"En az" ifadesi:** fark net artıştır; silinen kayıtlar yüzünden gerçek eksik bundan az olamaz.
+
+**Kapasiteler:** D878UV 200.000, D878UVII 500.000: AnyTone D878UV serisi kılavuzundaki model tablosu.
+D890UV 500.000: satıcı ürün sayfası (üretici kılavuzunda doğrulanmadı). NXDN sınırı bulunamadı, o
+yüzden NXDN tablosunda bu sütunlar yok.
+
+**Bayraklı dünya (`flagmap.py`):** ülke başına bir bayrak, alanı kayıtla orantılı, yeri haritadaki yeri;
+en küçükler alt sınırda çizilir. Aynı sayılar aynı düzeni verir, hesap yaklaşık 3 sn. Genişliği %3'ü geçen
+bayraklar `assets/flags-large/`'tan (480x360) gelir; yeni ülkeye oraya da görsel gerekir (test arar).
+
+**İller (`provinces.py`):** şehir alanı serbest metin; il adı, yoksa tek ile ait ilçe adı aranır.
+2026-12-31 verisinde 8.942 kaydın 8.331'i (%93) eşleşti. Edremit, Ereğli gibi belirsizler bilerek dışarıda.
 
 ## Ölçülen sonuç (2026-09-07 verisi)
 

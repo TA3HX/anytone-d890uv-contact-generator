@@ -124,4 +124,4 @@ radioid.net.
 
 Developed by TA3HX (formerly TA3HRJ)
 
-Flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT, `assets/flags/LICENSE`)
+Flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT, `assets/flags/LICENSE`). Country positions in the flag map: Natural Earth (public domain)

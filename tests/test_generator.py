@@ -532,3 +532,71 @@ def test_parse_nxdn_keeps_first_and_last_separate():
     assert records[0]["first_name"] == "Yener"
     assert records[0]["last_name"] == "Gunes"
     assert records[0]["city"] == "Istanbul"
+
+
+# --- Sayfadaki istatistikler -----------------------------------------------------
+
+def test_history_keeps_published_days_and_adds_today():
+    old = {"history": {"2030-01-01": [1, 2, 3, 4, 5, 6], "2030-01-02": "bozuk"}}
+    history = g.merge_history(old, GOOD, "2030-01-03")
+    assert history["2030-01-01"] == [1, 2, 3, 4, 5, 6]
+    assert "2030-01-02" not in history
+    assert history["2030-01-03"] == [GOOD[k] for k in STAT_KEYS]
+    assert list(history) == sorted(history)
+
+
+def test_history_starts_from_the_seed_without_a_baseline():
+    history = g.merge_history(None, GOOD, "2030-01-03")
+    assert len(history) == 90 and all(len(v) == 6 for v in history.values())
+
+
+def test_page_and_generator_agree_on_the_count_order():
+    # Geçmiş serisi anahtarsız; sıra ayrışırsa sayfa yanlış satırın farkını gösterir
+    assert list(g.STAT_KEYS) == STAT_KEYS
+    html = INDEX_HTML.read_text(encoding="utf-8")
+    page = html.split("const COUNT_KEYS = [", 1)[1].split("]", 1)[0]
+    assert re.findall(r'"(\w+)"', page) == STAT_KEYS
+
+
+@pytest.mark.parametrize("city,plate", [
+    ("Istanbul", "34"), ("Kartal Istanbul", "34"), ("KADIKOY", "34"), ("Afyon", "03"),
+    ("Edremit", None), ("Merkez", None), ("", None),
+])
+def test_province_from_city(city, plate):
+    assert g.provinces.plate_of(city) == plate
+
+
+def test_every_plate_is_known_and_on_the_page():
+    plates = sorted(g.provinces.PROVINCES.values())
+    assert plates == [f"{i:02d}" for i in range(1, 82)]
+    html = INDEX_HTML.read_text(encoding="utf-8")
+    grid = html.split("const PROVINCE_GRID = [", 1)[1].split("].flat()", 1)[0]
+    assert sorted(int(n) for n in re.findall(r"\d+", grid) if n != "0") == list(range(1, 82))
+
+
+def test_top_names_count_each_callsign_once():
+    rows = [{"callsign": c, "name": n} for c, n in
+            (("N0CALL", "Ali Veli"), ("N0CALL", "Ali Veli"), ("N1CALL", "Ayse"), ("N2CALL", "Ayse B"),
+             ("N3CALL", "N3CALL"), ("N4CALL", ""))]
+    assert g.top_names(rows) == [["Ayse", 2], ["Ali", 1]]
+
+
+def test_flag_layout_has_no_overlap_and_grows_with_records():
+    counts = {"US": 134000, "DE": 18600, "TR": 8900, "GR": 1500, "BG": 700, "CY": 200, "MC": 5, "XX": 9, "FR": 0}
+    result = g.flagmap.layout(counts)
+    flags, ratio = result["flags"], result["ratio"]
+    assert [f[0] for f in flags] == ["US", "DE", "TR", "GR", "BG", "CY", "MC"]
+    assert [f[3] for f in flags] == sorted((f[3] for f in flags), reverse=True)
+    for i, (_, x, y, w) in enumerate(flags):
+        assert -0.02 <= x and x + w <= 100.02
+        for _, x2, y2, w2 in flags[i + 1:]:
+            across = min(x + w, x2 + w2) - max(x, x2)
+            down = min(y * ratio + w * .75, y2 * ratio + w2 * .75) - max(y * ratio, y2 * ratio)
+            assert across < 0.05 or down < 0.05
+
+
+def test_every_country_has_a_place_and_a_large_flag():
+    root = INDEX_HTML.parent
+    for code in g.NAMES:
+        assert code in g.flagmap.CENTRES, f"{code} flagmap.py'de yok"
+        assert (root / "assets" / "flags-large" / f"{code.lower()}.webp").is_file(), code

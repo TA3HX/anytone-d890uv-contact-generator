@@ -42,12 +42,78 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
                           border-top: 1px solid var(--line); font: 13px var(--mono); color: var(--fg2); }
         .cmp figcaption .sp { flex: 1; }
         .cmp-note { margin: 8px 0 0; font-size: 12px; color: var(--fg2); }
+        /* satırlardaki "sizde eksik" ve "sığar mı" */
+        .since { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 14px; font-weight: 600; }
+        .seg { display: inline-flex; border: 1px solid var(--fg); }
+        .seg button { border: 0; border-left: 1px solid var(--fg); background: transparent; color: var(--fg2);
+                      font: 13px var(--mono); padding: 7px 13px; cursor: pointer; }
+        .seg button:first-child { border-left: 0; }
+        .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+        .seg button:disabled { opacity: .4; cursor: default; }
+        .lists .ml { display: none; color: var(--fg2); }
+        .lists td.gap { text-align: right; white-space: nowrap; }
+        .gap b { font-family: var(--mono); }
+        .fit { white-space: nowrap; }
+        .fit b { color: var(--ok); }
+        .fit.no b { color: var(--accent); }
+        .fit i { font: 14px var(--mono); color: var(--fg2); margin-left: 6px; }
+        :root { --ok: #2c7340; --m1: 14%; --m2: 32%; --m3: 52%; --deep: #0f4a7c; --on4: #fff; --on5: #fff; }
+        :root[data-theme="dark"] { --ok: #6fbf86; --m1: 16%; --m2: 32%; --m3: 50%; --deep: #9cc6ec; --on4: #14130f; --on5: #14130f; }
+        /* bayraklı dünya: konumlar yüzde, düzeni flagmap.py hesaplıyor */
+        .fmap { position: relative; width: 100%; }
+        .fmap img { position: absolute; display: block; height: auto; overflow: hidden; font-size: 0; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px;
+                    box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
+        :root[data-theme="dark"] .fmap img { box-shadow: 0 0 0 1px rgba(255,255,255,.22); }
+        .fmap img.on { outline: 2px solid var(--fg); outline-offset: 1px; z-index: 2; }
+        .pick { min-height: 26px; margin: 14px 0 0; font: 14px var(--mono); color: var(--fg2); }
+        .pick b { color: var(--fg); }
+        /* il il Türkiye: her kare bir il */
+        .tmap { display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; }
+        .tmap div { aspect-ratio: 1; min-width: 0; }
+        .tmap .t { display: flex; flex-direction: column; justify-content: space-between; padding: 5px; overflow: hidden;
+                   background: var(--bg2); color: var(--fg); }
+        .tmap .t span { font-size: 10px; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+        .tmap .t b { font: 600 14px/1 var(--mono); }
+        .tmap .t em { display: none; font: 600 10px/1 var(--mono); }
+        .tmap .t.on { outline: 2px solid var(--fg); outline-offset: 1px; }
+        .tmap .l1, .key .l1 { background: color-mix(in srgb, var(--series-1) var(--m1), var(--card)); }
+        .tmap .l2, .key .l2 { background: color-mix(in srgb, var(--series-1) var(--m2), var(--card)); }
+        .tmap .l3, .key .l3 { background: color-mix(in srgb, var(--series-1) var(--m3), var(--card)); }
+        .tmap .l4, .key .l4 { background: var(--series-1); color: var(--on4); }
+        .tmap .l5, .key .l5 { background: var(--deep); color: var(--on5); }
+        .key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; color: var(--fg2); }
+        .key i { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; }
+        /* adlar */
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .names { background: var(--card); border: 1px solid var(--line); padding: 20px; }
+        .names h3 { margin: 0 0 12px; font-size: 16px; }
+        .nm { display: grid; grid-template-columns: 84px 1fr 52px; gap: 12px; align-items: center; padding: 4px 0; }
+        .nm b { font-weight: 600; }
+        .nm i { display: block; height: 14px; background: var(--series-1); border-radius: 0 4px 4px 0; }
+        .nm em { font: 14px var(--mono); text-align: right; }
         .fam-line .sp { flex: 1; }
         .legal h2:not(:first-child) { margin-top: 30px; }
         @media (max-width: 600px) {
             .hero { padding-top: 40px; padding-bottom: 32px; }
             .lists th, .lists td { padding-left: 10px; padding-right: 10px; }
             .kv li { flex-direction: column; gap: 2px; }
+            .two { grid-template-columns: 1fr; }
+            .tmap { gap: 2px; }
+            .tmap .t { align-items: center; justify-content: center; padding: 0; }
+            .tmap .t span, .tmap .t b { display: none; }
+            .tmap .t em { display: block; }
+        }
+        /* altı sütun dar ekrana sığmıyor: her bölge ad, sayı ve düğme + altında ayrıntı satırları */
+        @media (max-width: 860px) {
+            .stat tr:first-child { display: none; }
+            .stat tr { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 4px 14px;
+                       padding: 12px 14px; border-bottom: 1px solid var(--line); }
+            .stat td { padding: 0; border: 0; }
+            .stat td.dl { width: auto; }
+            .stat td.gap, .stat td.fit { grid-column: 1 / -1; display: flex; gap: 8px; font-size: 14px; }
+            .stat td.gap { order: 1; }
+            .stat td.fit { order: 2; }
+            .lists.stat .ml { display: inline; flex: 1; text-align: left; }
         }
     </style>
 </head>
@@ -89,21 +155,37 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
         <div class="wrap">
             <h2 data-i="dmrH">DMR kişi listeleri</h2>
             <p class="sub">CPS: DMR &gt; Digital Contact List</p>
-            <table class="lists">
-                <tr><th data-i="thRegion">Bölge</th><th class="num" data-i="thRecords">Kayıt</th><th><span hidden data-i="dl">İndir</span></th></tr>
+            <div class="since"><span data-i="since">Listenizi ne zaman yüklediniz?</span>
+                <span class="seg" role="group" data-i-aria="since" aria-label="Listenizi ne zaman yüklediniz?">
+                    <button type="button" data-days="7" data-i="d7">1 hafta</button>
+                    <button type="button" data-days="30" data-i="d30">1 ay</button>
+                    <button type="button" data-days="60" data-i="d60">2 ay</button>
+                    <button type="button" data-days="90" data-i="d90">3 ay önce</button>
+                </span></div>
+            <table class="lists stat">
+                <tr><th data-i="thRegion">Bölge</th><th class="num" data-i="thRecords">Kayıt</th><th class="num" data-i="thGap">Sizde eksik</th><th>D890UV · D878UVII</th><th data-i="thOld">D878UV (ilk nesil)</th><th><span hidden data-i="dl">İndir</span></th></tr>
                 <tr>
                     <td><img class="flag" src="assets/flags/tr.webp" width="24" height="18" alt=""><span data-i="tr">Türkiye</span></td>
                     <td class="count" id="dmr_turkey">-</td>
+                    <td class="gap"><span class="ml" data-i="thGap">Sizde eksik</span><span data-gap="dmr_turkey">–</span></td>
+                    <td class="fit"><span class="ml">D890UV · D878UVII</span><span data-fit="dmr_turkey" data-cap="500000">–</span></td>
+                    <td class="fit"><span class="ml" data-i="thOld">D878UV (ilk nesil)</span><span data-fit="dmr_turkey" data-cap="200000">–</span></td>
                     <td class="dl"><a class="btn s sm" href="DMR%20Digital%20Contact%20List%20-%20Turkey.csv" download data-i="dl" data-i-aria="dlDmrTr" aria-label="DMR Türkiye CSV indir">İndir</a></td>
                 </tr>
                 <tr>
                     <td><img class="flag" src="assets/region-europe.webp" width="24" height="18" alt=""><span data-i="eu">Avrupa</span></td>
                     <td class="count" id="dmr_europe">-</td>
+                    <td class="gap"><span class="ml" data-i="thGap">Sizde eksik</span><span data-gap="dmr_europe">–</span></td>
+                    <td class="fit"><span class="ml">D890UV · D878UVII</span><span data-fit="dmr_europe" data-cap="500000">–</span></td>
+                    <td class="fit"><span class="ml" data-i="thOld">D878UV (ilk nesil)</span><span data-fit="dmr_europe" data-cap="200000">–</span></td>
                     <td class="dl"><a class="btn s sm" href="DMR%20Digital%20Contact%20List%20-%20Europe.csv" download data-i="dl" data-i-aria="dlDmrEu" aria-label="DMR Avrupa CSV indir">İndir</a></td>
                 </tr>
                 <tr>
                     <td><img class="flag" src="assets/region-world.webp" width="24" height="18" alt=""><span data-i="world">Dünya</span></td>
                     <td class="count" id="dmr_world">-</td>
+                    <td class="gap"><span class="ml" data-i="thGap">Sizde eksik</span><span data-gap="dmr_world">–</span></td>
+                    <td class="fit"><span class="ml">D890UV · D878UVII</span><span data-fit="dmr_world" data-cap="500000">–</span></td>
+                    <td class="fit"><span class="ml" data-i="thOld">D878UV (ilk nesil)</span><span data-fit="dmr_world" data-cap="200000">–</span></td>
                     <td class="dl"><a class="btn s sm" href="DMR%20Digital%20Contact%20List%20-%20World.csv" download data-i="dl" data-i-aria="dlDmrWorld" aria-label="DMR Dünya CSV indir">İndir</a></td>
                 </tr>
             </table>
@@ -114,21 +196,31 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
         <div class="wrap">
             <h2 data-i="nxdnH">NXDN kişi listeleri</h2>
             <p class="sub">CPS: NX &gt; NX Digital Contact List</p>
-            <table class="lists">
-                <tr><th data-i="thRegion">Bölge</th><th class="num" data-i="thRecords">Kayıt</th><th><span hidden data-i="dl">İndir</span></th></tr>
+            <div class="since"><span data-i="since">Listenizi ne zaman yüklediniz?</span>
+                <span class="seg" role="group" data-i-aria="since" aria-label="Listenizi ne zaman yüklediniz?">
+                    <button type="button" data-days="7" data-i="d7">1 hafta</button>
+                    <button type="button" data-days="30" data-i="d30">1 ay</button>
+                    <button type="button" data-days="60" data-i="d60">2 ay</button>
+                    <button type="button" data-days="90" data-i="d90">3 ay önce</button>
+                </span></div>
+            <table class="lists stat">
+                <tr><th data-i="thRegion">Bölge</th><th class="num" data-i="thRecords">Kayıt</th><th class="num" data-i="thGap">Sizde eksik</th><th><span hidden data-i="dl">İndir</span></th></tr>
                 <tr>
                     <td><img class="flag" src="assets/flags/tr.webp" width="24" height="18" alt=""><span data-i="tr">Türkiye</span></td>
                     <td class="count" id="nxdn_turkey">-</td>
+                    <td class="gap"><span class="ml" data-i="thGap">Sizde eksik</span><span data-gap="nxdn_turkey">–</span></td>
                     <td class="dl"><a class="btn s sm" href="NX%20Digital%20Contact%20List%20-%20Turkey.csv" download data-i="dl" data-i-aria="dlNxTr" aria-label="NXDN Türkiye CSV indir">İndir</a></td>
                 </tr>
                 <tr>
                     <td><img class="flag" src="assets/region-europe.webp" width="24" height="18" alt=""><span data-i="eu">Avrupa</span></td>
                     <td class="count" id="nxdn_europe">-</td>
+                    <td class="gap"><span class="ml" data-i="thGap">Sizde eksik</span><span data-gap="nxdn_europe">–</span></td>
                     <td class="dl"><a class="btn s sm" href="NX%20Digital%20Contact%20List%20-%20Europe.csv" download data-i="dl" data-i-aria="dlNxEu" aria-label="NXDN Avrupa CSV indir">İndir</a></td>
                 </tr>
                 <tr>
                     <td><img class="flag" src="assets/region-world.webp" width="24" height="18" alt=""><span data-i="world">Dünya</span></td>
                     <td class="count" id="nxdn_world">-</td>
+                    <td class="gap"><span class="ml" data-i="thGap">Sizde eksik</span><span data-gap="nxdn_world">–</span></td>
                     <td class="dl"><a class="btn s sm" href="NX%20Digital%20Contact%20List%20-%20World.csv" download data-i="dl" data-i-aria="dlNxWorld" aria-label="NXDN Dünya CSV indir">İndir</a></td>
                 </tr>
             </table>
@@ -179,6 +271,36 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
                 <li><span data-i="step4"><strong>Tool &gt; Import</strong> ile CSV dosyasını seçin.</span></li>
                 <li><span data-i="step5">Codeplug'ı telsize yazın.</span></li>
             </ol>
+        </div>
+    </section>
+
+    <section id="flags" hidden>
+        <div class="wrap">
+            <h2 data-i="fmH">Bayraklarla DMR dünyası</h2>
+            <p class="sub" id="fm-sub"></p>
+            <div class="fmap" id="fmap"></div>
+            <p class="pick" id="fm-pick" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <section id="provinces" hidden>
+        <div class="wrap">
+            <h2 data-i="pvH">Türkiye'de DMR, il il</h2>
+            <p class="sub" id="pv-sub"></p>
+            <div class="tmap" id="tmap"></div>
+            <div class="key"><span><i class="l1"></i>1–25</span><span><i class="l2"></i>26–50</span><span><i class="l3"></i>51–100</span><span><i class="l4"></i>101–250</span><span><i class="l5"></i>251+</span></div>
+            <p class="pick" id="pv-pick" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <section id="names" hidden>
+        <div class="wrap">
+            <h2 data-i="nmH">Frekansta en çok duyulan adlar</h2>
+            <p class="sub" data-i="nmSub">DMR kayıtlarında ilk ad; her çağrı işareti bir kez sayıldı.</p>
+            <div class="two">
+                <div class="names"><h3><img class="flag" src="assets/flags/tr.webp" width="24" height="18" alt=""><span data-i="tr">Türkiye</span></h3><div id="nm-tr"></div></div>
+                <div class="names"><h3><img class="flag" src="assets/region-world.webp" width="24" height="18" alt=""><span data-i="world">Dünya</span></h3><div id="nm-world"></div></div>
+            </div>
         </div>
     </section>
 
@@ -302,7 +424,27 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
             cmpPrev: "Önceki örnek",
             cmpNext: "Sonraki örnek",
             cmpAlt: "Telsiz ekranı karşılaştırması",
-            cmpNote: "Ekranlar Claude yapay zekâsıyla canlandırılmıştır."
+            cmpNote: "Ekranlar Claude yapay zekâsıyla canlandırılmıştır.",
+            since: "Listenizi ne zaman yüklediniz?",
+            d7: "1 hafta",
+            d30: "1 ay",
+            d60: "2 ay",
+            d90: "3 ay önce",
+            thGap: "Sizde eksik",
+            gap: "en az <b>{n}</b> kayıt",
+            thOld: "D878UV (ilk nesil)",
+            fitYes: "✓ sığar",
+            fitNo: "✕ sığmaz",
+            pct: "%{n}",
+            rec: "{n} kayıt",
+            fmH: "Bayraklarla DMR dünyası",
+            fmSub: "{n} ülkenin her birine tek bayrak, haritadaki yerinde: bayrak büyüdükçe kayıt artar. En küçükler görünsün diye biraz büyük çizildi.",
+            fmPick: "Sayısını görmek için bir bayrağa dokunun.",
+            pvH: "Türkiye'de DMR, il il",
+            pvSub: "Her kare bir il. {t} kaydın şehir alanından ili anlaşılan {n} tanesi ({p}).",
+            pvPick: "Sayısını görmek için bir ile dokunun.",
+            nmH: "Frekansta en çok duyulan adlar",
+            nmSub: "DMR kayıtlarında ilk ad; her çağrı işareti bir kez sayıldı."
         },
         en: {
             title: "AnyTone D890UV contact lists",
@@ -366,7 +508,27 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
             cmpPrev: "Previous example",
             cmpNext: "Next example",
             cmpAlt: "Radio screen comparison",
-            cmpNote: "The screens were recreated with Claude AI."
+            cmpNote: "The screens were recreated with Claude AI.",
+            since: "When did you load your list?",
+            d7: "1 week",
+            d30: "1 month",
+            d60: "2 months",
+            d90: "3 months ago",
+            thGap: "You are missing",
+            gap: "at least <b>{n}</b>",
+            thOld: "D878UV (first gen)",
+            fitYes: "✓ fits",
+            fitNo: "✕ too big",
+            pct: "{n}%",
+            rec: "{n} records",
+            fmH: "The DMR world in flags",
+            fmSub: "One flag for each of {n} countries, placed as on the map: the bigger the flag, the more records. The smallest are drawn slightly larger so they can be seen.",
+            fmPick: "Tap a flag to see its count.",
+            pvH: "DMR in Turkey, by province",
+            pvSub: "One square per province. The city field gives the province for {n} of {t} records ({p}).",
+            pvPick: "Tap a province to see its count.",
+            nmH: "The names you hear most",
+            nmSub: "First names in the DMR records; each callsign counted once."
         }
     };
 
@@ -422,6 +584,153 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
         }
         const stamp = document.getElementById("generated_at");
         if (stamp && stats.generated_at) stamp.textContent = stats.generated_at;
+    }
+
+    const strings = () => STRINGS[document.documentElement.lang === "en" ? "en" : "tr"];
+    const num = n => n.toLocaleString(document.documentElement.lang === "en" ? "en-US" : "tr-TR");
+    const regionNames = () => {
+        try { return new Intl.DisplayNames([document.documentElement.lang], { type: "region" }); } catch (e) { return null; }
+    };
+
+    // "Sizde eksik": o tarihten bugüne net artış. Silinen kayıtlar yüzünden gerçek eksik bundan
+    // az olamaz, "en az" oradan. Seride boşluk varsa en çok 3 gün eskisine bakılır, yoksa düğme kapanır.
+    let sinceDays = 30;
+
+    function countsBefore(days) {
+        const day = d => new Date(Date.parse(stats.generated_at.slice(0, 10)) - d * 864e5).toISOString().slice(0, 10);
+        for (let d = days; d <= days + 3; d++) if (stats.history[day(d)]) return stats.history[day(d)];
+        return null;
+    }
+
+    function renderRows() {
+        const s = strings();
+        document.querySelectorAll(".since").forEach(el => { el.hidden = !(stats && stats.history); });
+        if (!stats) return;
+        document.querySelectorAll("[data-fit]").forEach(el => {
+            const n = stats[el.dataset.fit], cap = +el.dataset.cap;
+            if (typeof n !== "number") return;
+            el.parentNode.classList.toggle("no", n > cap);
+            el.innerHTML = `<b>${n > cap ? s.fitNo : s.fitYes}</b> <i>${s.pct.replace("{n}", Math.round(n / cap * 100))}</i>`;
+        });
+        if (!stats.history) return;
+        document.querySelectorAll("[data-days]").forEach(b => {
+            b.disabled = !countsBefore(+b.dataset.days);
+            b.setAttribute("aria-pressed", String(+b.dataset.days === sinceDays));
+        });
+        const then = countsBefore(sinceDays);
+        document.querySelectorAll("[data-gap]").forEach(el => {
+            const i = COUNT_KEYS.indexOf(el.dataset.gap), n = then ? stats[el.dataset.gap] - then[i] : 0;
+            el.innerHTML = n > 0 ? s.gap.replace("{n}", num(n)) : "–";
+        });
+    }
+    document.querySelectorAll("[data-days]").forEach(b => b.addEventListener("click", () => {
+        sinceDays = +b.dataset.days;
+        renderRows();
+    }));
+
+    // Üstüne gelince ya da dokununca altındaki satırda ad ve sayı
+    function pickable(box, line, hint) {
+        const show = e => {
+            const el = e.target.closest("[data-label]");
+            box.querySelectorAll(".on").forEach(o => o.classList.remove("on"));
+            if (el) el.classList.add("on");
+            line.textContent = el ? el.dataset.label : strings()[hint];
+        };
+        box.addEventListener("pointerover", show);
+        box.addEventListener("click", show);
+    }
+    pickable(document.getElementById("fmap"), document.getElementById("fm-pick"), "fmPick");
+    pickable(document.getElementById("tmap"), document.getElementById("pv-pick"), "pvPick");
+
+    function renderFlags() {
+        const data = stats && stats.flags && countries && stats.flags.flags.length ? stats.flags : null;
+        document.getElementById("flags").hidden = !data;
+        if (!data) return;
+        const s = strings(), names = regionNames(), box = document.getElementById("fmap");
+        box.style.aspectRatio = `1 / ${data.ratio}`;
+        box.textContent = "";
+        for (const [cc, x, y, w] of data.flags) {
+            if (!countries[cc]) continue;
+            const img = new Image(), label = `${(names && names.of(cc)) || countries[cc][0]}: ${s.rec.replace("{n}", num(countries[cc][1]))}`;
+            img.loading = "lazy";
+            img.alt = img.dataset.label = label;
+            img.style.cssText = `left:${x}%;top:${y}%;width:${w}%`;
+            img.src = `assets/flags${w > 3 ? "-large" : ""}/${cc.toLowerCase()}.webp`;
+            box.append(img);
+        }
+        document.getElementById("fm-sub").textContent = s.fmSub.replace("{n}", num(data.flags.length));
+        document.getElementById("fm-pick").textContent = s.fmPick;
+    }
+
+    // Plaka sırasıyla iller; altındaki ızgara Türkiye'nin kabaca yerleşimi (0: boş)
+    const PROVINCES = ("Adana,Adıyaman,Afyon,Ağrı,Amasya,Ankara,Antalya,Artvin,Aydın,Balıkesir,Bilecik,Bingöl,Bitlis,Bolu,Burdur,Bursa,"
+        + "Çanakkale,Çankırı,Çorum,Denizli,Diyarbakır,Edirne,Elazığ,Erzincan,Erzurum,Eskişehir,Gaziantep,Giresun,Gümüşhane,Hakkari,"
+        + "Hatay,Isparta,Mersin,İstanbul,İzmir,Kars,Kastamonu,Kayseri,Kırklareli,Kırşehir,Kocaeli,Konya,Kütahya,Malatya,Manisa,"
+        + "K.Maraş,Mardin,Muğla,Muş,Nevşehir,Niğde,Ordu,Rize,Sakarya,Samsun,Siirt,Sinop,Sivas,Tekirdağ,Tokat,Trabzon,Tunceli,"
+        + "Şanlıurfa,Uşak,Van,Yozgat,Zonguldak,Aksaray,Bayburt,Karaman,Kırıkkale,Batman,Şırnak,Bartın,Ardahan,Iğdır,Yalova,Karabük,"
+        + "Kilis,Osmaniye,Düzce").split(",");
+    const PROVINCE_GRID = [
+        [22, 39, 0, 0, 0, 67, 74, 37, 57, 55, 0, 0, 0, 0, 8, 75],
+        [0, 59, 34, 41, 54, 81, 78, 18, 19, 5, 52, 28, 61, 53, 25, 36],
+        [17, 10, 16, 77, 11, 14, 6, 71, 66, 60, 58, 29, 69, 24, 4, 76],
+        [35, 45, 43, 26, 3, 42, 68, 40, 50, 38, 44, 23, 62, 12, 49, 65],
+        [9, 64, 20, 15, 32, 70, 51, 1, 80, 46, 2, 21, 72, 56, 13, 30],
+        [0, 48, 0, 7, 0, 0, 33, 0, 31, 27, 63, 47, 0, 73, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 79, 0, 0, 0, 0, 0, 0]
+    ].flat();
+
+    function renderProvinces() {
+        const data = stats && stats.provinces;
+        document.getElementById("provinces").hidden = !data;
+        if (!data) return;
+        const s = strings(), box = document.getElementById("tmap");
+        box.textContent = "";
+        for (const plate of PROVINCE_GRID) {
+            const el = document.createElement("div");
+            box.append(el);
+            if (!plate) continue;
+            const code = String(plate).padStart(2, "0"), n = data[code] || 0, name = PROVINCES[plate - 1];
+            el.className = "t l" + (n > 250 ? 5 : n > 100 ? 4 : n > 50 ? 3 : n > 25 ? 2 : n ? 1 : 0);
+            el.dataset.label = `${code} ${name}: ${s.rec.replace("{n}", num(n))}`;
+            el.setAttribute("role", "img");
+            el.setAttribute("aria-label", el.dataset.label);
+            el.innerHTML = `<span>${name}</span><b>${num(n)}</b><em>${code}</em>`;
+        }
+        const known = Object.values(data).reduce((a, b) => a + b, 0);
+        document.getElementById("pv-sub").textContent = s.pvSub.replace("{t}", num(stats.dmr_turkey)).replace("{n}", num(known))
+            .replace("{p}", s.pct.replace("{n}", Math.round(known / stats.dmr_turkey * 100)));
+        document.getElementById("pv-pick").textContent = s.pvPick;
+    }
+
+    // Listeler ASCII; sık Türkçe adlar sayfada kendi yazımıyla
+    const SPELL = { Omer: "Ömer", Huseyin: "Hüseyin", Ibrahim: "İbrahim", Ismail: "İsmail", Suleyman: "Süleyman",
+                    Gokhan: "Gökhan", Ugur: "Uğur", Ozgur: "Özgür", Yasar: "Yaşar", Umit: "Ümit", Cagri: "Çağrı" };
+
+    function renderNames() {
+        const data = stats && stats.names;
+        document.getElementById("names").hidden = !data;
+        if (!data) return;
+        for (const key of ["tr", "world"]) {
+            const box = document.getElementById("nm-" + key);
+            box.textContent = "";
+            for (const [name, n] of data[key]) {
+                const row = document.createElement("div");
+                row.className = "nm";
+                row.innerHTML = "<b></b><span><i></i></span><em></em>";
+                row.children[0].textContent = key === "tr" && SPELL[name] || name;
+                row.querySelector("i").style.width = n / data[key][0][1] * 100 + "%";
+                row.children[2].textContent = num(n);
+                box.append(row);
+            }
+        }
+    }
+
+    function renderStats() {
+        renderCounts();
+        renderRows();
+        renderFlags();
+        renderProvinces();
+        renderNames();
     }
 
     // Ülke listeleri: countries.json {kod: [dosya adı, DMR, NXDN]}. En kalabalık 12
@@ -486,7 +795,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
         });
         document.querySelectorAll(".lang [data-lang]").forEach(b =>
             b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-        renderCounts();
+        renderStats();
         renderCountries();
         renderCompare();
     }
@@ -499,11 +808,11 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
 
     fetch("stats.json", { cache: "no-cache" })
         .then(r => r.json())
-        .then(s => { stats = s; renderCounts(); });
+        .then(s => { stats = s; renderStats(); });
     // Dosya yoksa bölüm gizli kalır
     fetch("countries.json", { cache: "no-cache" })
         .then(r => r.ok ? r.json() : null)
-        .then(c => { countries = c; renderCountries(); })
+        .then(c => { countries = c; renderCountries(); renderFlags(); })
         .catch(() => {});
 </script>
 <script>
