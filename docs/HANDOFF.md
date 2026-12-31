@@ -4,13 +4,13 @@ Son güncelleme: 2026-12-31
 
 ## Durum
 
-Üretim çalışıyor ve sağlıklı. Her gün radioid.net'ten altı CSV üretilip
-https://contacts.aprsagent.com adresine (GitHub Pages) yayınlanıyor (kesin saat yok, bkz. 8. iş);
+Üretim çalışıyor ve sağlıklı. Her gün radioid.net'ten altı bölge listesi ve ülke listeleri üretilip
+https://contacts.aprsagent.com adresinde yayınlanıyor (kesin saat yok, bkz. 8. iş);
 iş başarısız olursa `uretim-hatasi` etiketiyle issue açılıyor. Bozuk indirme mevcut çıktının
-üzerine yazamıyor. 115 test `generator.py`'den önce koşuyor.
+üzerine yazamıyor. 119 test `generator.py`'den önce koşuyor.
 
-Açık listede **yapılmayı bekleyen iş yok** — kalan iki madde de bilinçli kararla beklemede
-(aşağıda gerekçeleriyle). Yeni bir yön belirlenmeden buradan devam edilecek bir şey yok.
+Açık listede **yapılmayı bekleyen iş yok** — kalan tek madde bilinçli kararla beklemede
+(aşağıda gerekçesiyle). Yeni bir yön belirlenmeden buradan devam edilecek bir şey yok.
 
 **8. ve 9. işin üretimdeki sonucu (2026-10-10'da ölçüldü):** 2026-09-25'ten 2026-10-09'a
 15 zamanlanmış koşunun hepsi yeşil, hepsi yeni kodla (`1479fb8`), açık issue yok. 2026-10-09
@@ -335,6 +335,9 @@ koduna çevrilir; aynı ülkenin farklı yazımları tek listede toplanır. Sayf
 **Ölçülen (2026-12-31):** 186 ülke, 311 dosya. Ülke toplamları Dünya listesine eşit: DMR 321.311,
 NXDN 21.349. Tabloda olmayan yazım yok. `output/` yaklaşık iki katına çıktı (76 MB).
 
+**Tasarım sınırı (2026-09-07 kararı):** indirme sayfası sade kalmalı, 186 satırlık liste ya da ağır
+seçici olmamalı. Bu yüzden en kalabalık 12 ülke açık gelir; gerisi arama ya da düğmeyle görünür.
+
 **Türkiye:** bölge listesiyle aynı ölçüt kullanılır (MCC ya da ülke adı), iki satır aynı sayıyı verir.
 
 **Tuzak:** tabloda olmayan bir yazım üretimi durdurmaz, kayıt yalnız Dünya listesinde kalır ve koşu
@@ -361,11 +364,6 @@ de öyle. Bayraklar flag-icons'tan (MIT, `assets/flags/LICENSE`).
 
 1. **Büyük dosyaları gzip/zip sunmak** — DMR Dünya 31 MB. Kullanıcı 2026-09-08'de
    "şimdilik pas" dedi; sıkıştırma indirmeyi hızlandırır ama kullanıcıya bir adım ekler.
-2. **Ülke seçmeli üretim** — veride 186 ülke var; her ülke için ayrı CSV + sitede seçici.
-   **Bilinçli olarak ertelendi (2026-09-07).** Kullanıcının koyduğu sınır: indirme sayfasının
-   sade ve işlevsel tasarımı zarar görmemeli. 186 satırlık bir liste ya da ağır bir seçici
-   arayüz bu şartı çiğner; iş yeniden ele alınırken önce tasarımın nasıl korunacağı
-   çözülmeli, üretim tarafı ondan sonra gelir.
 
 ## Yapılmamasına karar verilenler
 
