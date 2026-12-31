@@ -44,7 +44,8 @@ jobs:
       - name: Build Pages site
         run: |
           mkdir -p _site
-          cp output/*.csv output/stats.json _site/
+          cp output/*.csv output/stats.json output/countries.json _site/
+          cp -r output/countries _site/
           cp index.html family.css _site/
           cp -r assets _site/
 

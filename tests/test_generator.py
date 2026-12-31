@@ -8,6 +8,7 @@ Bu üçü kırılırsa telsiz tarafında sessizce bozuk çıktı oluşur:
 from __future__ import annotations
 
 import csv
+import json
 import re
 import sys
 from pathlib import Path
@@ -359,6 +360,47 @@ def test_baseline_with_unexpected_keys_is_ignored():
     # Taban ileride yeni anahtar kazanırsa kontrol patlamamalı
     baseline = dict(GOOD, generated_at="2026-09-07")
     assert g.check_sanity(GOOD, baseline) == []
+
+
+# --- Ülke listeleri --------------------------------------------------------------
+
+def _rec(rid, country):
+    return {"radio_id": rid, "callsign": "N0CALL", "name": "A", "first_name": "A",
+            "last_name": "", "city": "", "state": "", "country": country}
+
+
+def test_country_split_merges_spellings_and_reports_unknown():
+    by, unknown = g.split_by_country(
+        [_rec("2300001", "Czech Republic"), _rec("2300002", "Czechia"),
+         _rec("2860001", ""), _rec("3100001", "Atlantis")],
+        lambda r: g.is_turkish_id(r["radio_id"]))
+    assert {k: len(v) for k, v in by.items()} == {"CZ": 2, "TR": 1}
+    assert unknown == {"Atlantis": 1}
+
+
+def test_every_european_spelling_has_a_country_list():
+    missing = [c for c in g.EUROPE_COUNTRIES if g.normalize_country(c) not in g.COUNTRY_CODES]
+    assert missing == []
+
+
+def test_every_country_has_a_flag_and_a_plain_file_name():
+    flags = Path(g.__file__).parent / "assets" / "flags"
+    for code, name in g.NAMES.items():
+        assert (flags / f"{code.lower()}.webp").is_file(), f"{code} icin bayrak yok"
+        assert re.fullmatch(r"[A-Za-z' -]+", name), name
+    assert len(set(g.NAMES.values())) == len(g.NAMES)
+
+
+def test_country_files_match_the_index_and_old_ones_go(tmp_path):
+    (tmp_path / "countries").mkdir()
+    (tmp_path / "countries" / "old.csv").write_text("x")
+    g.write_country_lists({"DE": [_rec("2620001", "Germany")]},
+                          {"DE": [_rec("1", "Germany")], "FR": [_rec("2", "France")]}, tmp_path)
+    index = json.loads((tmp_path / "countries.json").read_text(encoding="utf-8"))
+    assert index == {"DE": ["Germany", 1, 1], "FR": ["France", 0, 1]}
+    assert sorted(p.name for p in (tmp_path / "countries").iterdir()) == [
+        "DMR Digital Contact List - Germany.csv", "NX Digital Contact List - France.csv",
+        "NX Digital Contact List - Germany.csv"]
 
 
 # --- index.html ile stats.json sözleşmesi -------------------------------------

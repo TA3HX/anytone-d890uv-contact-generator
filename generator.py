@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import shutil
 import sys
 import urllib.error
 import urllib.request
@@ -11,6 +12,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from unidecode import unidecode
+
+from countries import NAMES, SPELLINGS
 
 DMR_URL = "https://radioid.net/static/user.csv"
 NXDN_URL = "https://radioid.net/static/nxdn.csv"
@@ -60,6 +63,49 @@ def normalize_country(value: str) -> str:
 
 EUROPE_NORMALIZED = {normalize_country(c) for c in EUROPE_COUNTRIES}
 TURKEY_NORMALIZED = {normalize_country(c) for c in TURKEY_COUNTRIES}
+
+
+COUNTRY_CODES = {normalize_country(s): code
+                 for code, names in SPELLINGS.items() for s in names}
+
+
+def split_by_country(records: list[dict], turkish) -> tuple[dict, dict]:
+    """{ISO kodu: kayıtlar} ve tabloda olmayan yazımların sayıları.
+
+    Türkiye için bölge listesiyle aynı ölçüt (`turkish`) kullanılır; sayfada iki
+    satır farklı sayı göstermesin.
+    """
+    out: dict[str, list[dict]] = {}
+    unknown: dict[str, int] = {}
+    for r in records:
+        code = "TR" if turkish(r) else COUNTRY_CODES.get(normalize_country(r["country"]))
+        if code:
+            out.setdefault(code, []).append(r)
+        else:
+            unknown[r["country"]] = unknown.get(r["country"], 0) + 1
+    return out, unknown
+
+
+def write_country_lists(dmr: dict, nxdn: dict, out_dir: Path) -> None:
+    """countries/ altına ülke başına en çok iki CSV, yanına countries.json.
+
+    Klasör her seferinde baştan yazılır: listesi kalmayan ülkenin eski dosyası
+    yayında kalmasın.
+    """
+    folder = out_dir / "countries"
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    index = {}
+    for code in sorted(set(dmr) | set(nxdn)):
+        d, n = dmr.get(code, []), nxdn.get(code, [])
+        if d:
+            write_dmr_csv(d, folder / f"DMR Digital Contact List - {NAMES[code]}.csv", quiet=True)
+        if n:
+            write_nxdn_csv(n, folder / f"NX Digital Contact List - {NAMES[code]}.csv", quiet=True)
+        index[code] = [NAMES[code], len(d), len(n)]
+    with open(out_dir / "countries.json", "w", encoding="utf-8") as f:
+        json.dump(index, f, separators=(",", ":"))
+    print(f"  Generated: countries/ ({len(index)} countries)")
 
 
 def is_european_country(country: str) -> bool:
@@ -357,7 +403,7 @@ def check_sanity(stats: dict, baseline: dict | None) -> list[str]:
     return problems
 
 
-def write_dmr_csv(records: list[dict], path: Path) -> None:
+def write_dmr_csv(records: list[dict], path: Path, quiet: bool = False) -> None:
     with open(path, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f, quoting=csv.QUOTE_ALL)
         writer.writerow(DMR_HEADER)
@@ -367,10 +413,11 @@ def write_dmr_csv(records: list[dict], path: Path) -> None:
                 r["city"], r["state"], r["country"],
                 "", "Private Call", "None",
             ])
-    print(f"  Generated: {path.name} ({len(records):,} records)")
+    if not quiet:
+        print(f"  Generated: {path.name} ({len(records):,} records)")
 
 
-def write_nxdn_csv(records: list[dict], path: Path) -> None:
+def write_nxdn_csv(records: list[dict], path: Path, quiet: bool = False) -> None:
     with open(path, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f, quoting=csv.QUOTE_ALL)
         writer.writerow(NXDN_HEADER)
@@ -380,7 +427,8 @@ def write_nxdn_csv(records: list[dict], path: Path) -> None:
                 r["city"], r["state"], r["country"],
                 "0", "0", "0",
             ])
-    print(f"  Generated: {path.name} ({len(records):,} records)")
+    if not quiet:
+        print(f"  Generated: {path.name} ({len(records):,} records)")
 
 
 def main() -> None:
@@ -433,6 +481,17 @@ def main() -> None:
     write_nxdn_csv(nxdn_turkey, OUTPUT_DIR / "NX Digital Contact List - Turkey.csv")
     write_nxdn_csv(nxdn_europe, OUTPUT_DIR / "NX Digital Contact List - Europe.csv")
     write_nxdn_csv(nxdn_records, OUTPUT_DIR / "NX Digital Contact List - World.csv")
+
+    dmr_by, dmr_unknown = split_by_country(
+        dmr_records, lambda r: is_turkish_id(r["radio_id"]) or is_turkish_country(r["country"]))
+    nxdn_by, nxdn_unknown = split_by_country(
+        nxdn_records, lambda r: is_turkish_country(r["country"]))
+    for label, unknown in (("DMR", dmr_unknown), ("NXDN", nxdn_unknown)):
+        if unknown:
+            print(f"  WARNING: {label} country names missing from countries.py: "
+                  + ", ".join(f"{k or '(empty)'}={v}" for k, v in
+                              sorted(unknown.items(), key=lambda kv: -kv[1])[:10]))
+    write_country_lists(dmr_by, nxdn_by, OUTPUT_DIR)
 
     # Üretim tarihi de sayılarla aynı dosyada duruyor; sayfa ikisini tek istekte
     # aldığı için taze tarihin eski sayılarla eşleşmesi artık mümkün değil.

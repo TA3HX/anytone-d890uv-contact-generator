@@ -23,6 +23,14 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
         .lists td { padding: 12px 16px; border-bottom: 1px solid var(--line); }
         .lists th.num, .lists td.count { text-align: right; }
         .lists td.count { font-family: var(--mono); }
+        .flag { display: inline-block; width: 24px; height: 18px; object-fit: cover; border-radius: 2px;
+                box-shadow: 0 0 0 1px rgba(0,0,0,.18); vertical-align: -3px; margin-right: 10px; }
+        .cc td.count a { color: var(--link); white-space: nowrap; }
+        .cc-find { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+        .cc-find input { flex: 0 1 320px; min-width: 0; padding: 10px 12px; font: 16px var(--sans); color: var(--fg);
+                         background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+        .cc-find span { color: var(--fg2); font-size: 14px; }
+        #cc-all { margin-top: 16px; }
         .lists td.dl { width: 1%; text-align: right; white-space: nowrap; }
         .btn.sm { padding: 7px 14px; font-size: 12px; }
         .steps { counter-reset: step; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); max-width: 640px; }
@@ -84,7 +92,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
             <table class="lists">
                 <tr><th data-i="thRegion">Bölge</th><th class="num" data-i="thRecords">Kayıt</th><th><span hidden data-i="dl">İndir</span></th></tr>
                 <tr>
-                    <td data-i="tr">Türkiye</td>
+                    <td><img class="flag" src="assets/flags/tr.webp" width="24" height="18" alt=""><span data-i="tr">Türkiye</span></td>
                     <td class="count" id="dmr_turkey">-</td>
                     <td class="dl"><a class="btn s sm" href="DMR%20Digital%20Contact%20List%20-%20Turkey.csv" download data-i="dl" data-i-aria="dlDmrTr" aria-label="DMR Türkiye CSV indir">İndir</a></td>
                 </tr>
@@ -109,7 +117,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
             <table class="lists">
                 <tr><th data-i="thRegion">Bölge</th><th class="num" data-i="thRecords">Kayıt</th><th><span hidden data-i="dl">İndir</span></th></tr>
                 <tr>
-                    <td data-i="tr">Türkiye</td>
+                    <td><img class="flag" src="assets/flags/tr.webp" width="24" height="18" alt=""><span data-i="tr">Türkiye</span></td>
                     <td class="count" id="nxdn_turkey">-</td>
                     <td class="dl"><a class="btn s sm" href="NX%20Digital%20Contact%20List%20-%20Turkey.csv" download data-i="dl" data-i-aria="dlNxTr" aria-label="NXDN Türkiye CSV indir">İndir</a></td>
                 </tr>
@@ -124,6 +132,22 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
                     <td class="dl"><a class="btn s sm" href="NX%20Digital%20Contact%20List%20-%20World.csv" download data-i="dl" data-i-aria="dlNxWorld" aria-label="NXDN Dünya CSV indir">İndir</a></td>
                 </tr>
             </table>
+        </div>
+    </section>
+
+    <section id="countries">
+        <div class="wrap">
+            <h2 data-i="ccH">Ülkeye göre listeler</h2>
+            <p class="sub" data-i="ccSub">Yalnız bir ülkenin kayıtları: listesi küçük, telsize yazması kısa. Ülke, radioid.net kaydındaki ülkedir.</p>
+            <div class="cc-find">
+                <input id="cc-q" type="search" autocomplete="off" data-i-aria="ccFind" aria-label="Ülke ara" placeholder="Ülke ara">
+                <span id="cc-n" aria-live="polite"></span>
+            </div>
+            <table class="lists cc">
+                <thead><tr><th data-i="ccTh">Ülke</th><th class="num">DMR</th><th class="num">NXDN</th></tr></thead>
+                <tbody id="cc-body"></tbody>
+            </table>
+            <button class="btn s" type="button" id="cc-all" hidden></button>
         </div>
     </section>
 
@@ -242,6 +266,13 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
             dlNxTr: "NXDN Türkiye CSV indir",
             dlNxEu: "NXDN Avrupa CSV indir",
             dlNxWorld: "NXDN Dünya CSV indir",
+            ccH: "Ülkeye göre listeler",
+            ccSub: "Yalnız bir ülkenin kayıtları: listesi küçük, telsize yazması kısa. Ülke, radioid.net kaydındaki ülkedir.",
+            ccFind: "Ülke ara",
+            ccTh: "Ülke",
+            ccAll: "Tümünü göster ({n} ülke)",
+            ccN: "{n} ülke",
+            ccNone: "Bu adda ülke yok.",
             importH: "İçe aktarma",
             step1: "Bölgenize ait CSV dosyasını indirin.",
             step2: "AnyTone CPS yazılımını açın.",
@@ -299,6 +330,13 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
             dlNxTr: "Download NXDN Turkey CSV",
             dlNxEu: "Download NXDN Europe CSV",
             dlNxWorld: "Download NXDN World CSV",
+            ccH: "Lists by country",
+            ccSub: "One country's records only: a small list, quick to write to the radio. The country is the one in the radioid.net record.",
+            ccFind: "Find a country",
+            ccTh: "Country",
+            ccAll: "Show all ({n} countries)",
+            ccN: "{n} countries",
+            ccNone: "No country by that name.",
             importH: "How to import",
             step1: "Download the CSV file for your region.",
             step2: "Open the AnyTone CPS software.",
@@ -386,6 +424,55 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
         if (stamp && stats.generated_at) stamp.textContent = stats.generated_at;
     }
 
+    // Ülke listeleri: countries.json {kod: [dosya adı, DMR, NXDN]}. En kalabalık 12
+    // ülke açık gelir; arama ve düğme gerisini gösterir. Ad tarayıcının dilinden.
+    let countries = null, ccOpen = false;
+    const CC_FIRST = 12;
+    const fold = s => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
+
+    function renderCountries() {
+        const box = document.getElementById("countries");
+        box.hidden = !countries;
+        if (!countries) return;
+        const en = document.documentElement.lang === "en", s = STRINGS[en ? "en" : "tr"];
+        const locale = en ? "en-US" : "tr-TR";
+        let names = null;
+        try { names = new Intl.DisplayNames([en ? "en" : "tr"], { type: "region" }); } catch (e) {}
+        const input = document.getElementById("cc-q"), q = fold(input.value.trim());
+        input.placeholder = s.ccFind;
+        const all = Object.entries(countries).map(([cc, [file, dmr, nx]]) =>
+            ({ cc, file, dmr, nx, name: (names && names.of(cc)) || file }));
+        const hit = all.filter(c => !q || fold(c.name).includes(q) || fold(c.file).includes(q) || c.cc.toLowerCase() === q)
+            .sort((a, b) => b.dmr + b.nx - a.dmr - a.nx || a.name.localeCompare(b.name, locale));
+        const shown = q || ccOpen ? hit : hit.slice(0, CC_FIRST);
+        const body = document.getElementById("cc-body");
+        body.textContent = "";
+        for (const c of shown) {
+            const tr = body.insertRow(), td = tr.insertCell();
+            const img = new Image(24, 18);
+            img.className = "flag"; img.alt = ""; img.loading = "lazy";
+            img.src = `assets/flags/${c.cc.toLowerCase()}.webp`;
+            td.append(img, c.name);
+            for (const [kind, n] of [["DMR", c.dmr], ["NX", c.nx]]) {
+                const cell = tr.insertCell();
+                cell.className = "count";
+                if (!n) { cell.textContent = "–"; continue; }
+                const a = document.createElement("a");
+                a.href = "countries/" + encodeURIComponent(`${kind} Digital Contact List - ${c.file}.csv`);
+                a.download = "";
+                a.textContent = n.toLocaleString(locale) + " ↓";
+                a.setAttribute("aria-label", `${kind === "NX" ? "NXDN" : "DMR"} ${c.name}: ${n.toLocaleString(locale)}, CSV, ${s.dl}`);
+                cell.append(a);
+            }
+        }
+        document.getElementById("cc-n").textContent = hit.length ? (q ? s.ccN.replace("{n}", hit.length) : "") : s.ccNone;
+        const more = document.getElementById("cc-all");
+        more.hidden = !!q || ccOpen || hit.length <= CC_FIRST;
+        more.textContent = s.ccAll.replace("{n}", hit.length);
+    }
+    document.getElementById("cc-q").addEventListener("input", renderCountries);
+    document.getElementById("cc-all").addEventListener("click", () => { ccOpen = true; renderCountries(); });
+
     function setLang(lang) {
         const s = STRINGS[lang] ? STRINGS[lang] : STRINGS.tr;
         document.documentElement.lang = lang;
@@ -400,6 +487,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
         document.querySelectorAll(".lang [data-lang]").forEach(b =>
             b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
         renderCounts();
+        renderCountries();
         renderCompare();
     }
 
@@ -412,6 +500,11 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
     fetch("stats.json", { cache: "no-cache" })
         .then(r => r.json())
         .then(s => { stats = s; renderCounts(); });
+    // Dosya yoksa bölüm gizli kalır
+    fetch("countries.json", { cache: "no-cache" })
+        .then(r => r.ok ? r.json() : null)
+        .then(c => { countries = c; renderCountries(); })
+        .catch(() => {});
 </script>
 <script>
 /* aprsagent.com family 1.3 theme button: light unless chosen, the choice remembered */
