@@ -332,7 +332,7 @@ soyad / şehir / bölge; ülke hiç görünmüyor, tek isimli kişide isimden so
 koduna çevrilir; aynı ülkenin farklı yazımları tek listede toplanır. Sayfada bayraklı ve aramalı
 "Ülkeye göre listeler" bölümü var; `countries.json` yoksa bölüm gizli kalır.
 
-**Ölçülen (2026-12-31):** 186 ülke, 310 dosya. Ülke toplamları Dünya listesine eşit: DMR 321.311,
+**Ölçülen (2026-12-31):** 186 ülke, 311 dosya. Ülke toplamları Dünya listesine eşit: DMR 321.311,
 NXDN 21.349. Tabloda olmayan yazım yok. `output/` yaklaşık iki katına çıktı (76 MB).
 
 **Türkiye:** bölge listesiyle aynı ölçüt kullanılır (MCC ya da ülke adı), iki satır aynı sayıyı verir.
