@@ -67,6 +67,17 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
         .fmap img.on { outline: 2px solid var(--fg); outline-offset: 1px; z-index: 2; }
         .pick { min-height: 26px; margin: 14px 0 0; font: 14px var(--mono); color: var(--fg2); }
         .pick b { color: var(--fg); }
+        /* yıllar içinde ülkeler */
+        .gr-lines { margin-top: 20px; }
+        .gr-lines div + h3 { margin-top: 18px; }
+        #growth svg { display: block; width: 100%; height: auto; overflow: visible; }
+        #growth text { font: 14px var(--sans); fill: var(--fg); }
+        #growth .ax { font: 12px var(--mono); fill: var(--fg2); }
+        #growth .me { font-weight: 700; }
+        #growth .val { font: 13px var(--mono); fill: var(--fg2); }
+        #growth .gl { stroke: var(--line); }
+        #growth .at { stroke: var(--fg2); stroke-dasharray: 3 3; }
+        #gr-pick { min-height: 52px; }
         /* il il Türkiye: her kare bir il */
         .tmap { display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; }
         .tmap div { aspect-ratio: 1; min-width: 0; }
@@ -283,6 +294,20 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
         </div>
     </section>
 
+    <section id="growth" hidden>
+        <div class="wrap">
+            <h2 data-i="grH">Yıllar içinde ülkeler</h2>
+            <p class="sub" data-i="grSub">DMR kaydı en çok olan 10 ülke yıllar içinde kaçıncıydı?</p>
+            <div class="names"><div id="gr-rank"></div></div>
+            <div class="names gr-lines">
+                <h3 data-i="grLine">Kayıt sayısı</h3><div id="gr-line"></div>
+                <h3 data-i="grUs">ABD, kendi ölçeğinde</h3><div id="gr-us"></div>
+                <p class="pick" id="gr-pick" aria-live="polite"></p>
+            </div>
+            <p class="cmp-note" data-i="grSrc"></p>
+        </div>
+    </section>
+
     <section id="provinces" hidden>
         <div class="wrap">
             <h2 data-i="pvH">Türkiye'de DMR, il il</h2>
@@ -440,6 +465,13 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
             fmH: "Bayraklarla DMR dünyası",
             fmSub: "{n} ülkenin her birine tek bayrak, haritadaki yerinde: bayrak büyüdükçe kayıt artar. En küçükler görünsün diye biraz büyük çizildi.",
             fmPick: "Sayısını görmek için bir bayrağa dokunun.",
+            grH: "Yıllar içinde ülkeler",
+            grSub: "DMR kaydı en çok olan 10 ülke yıllar içinde kaçıncıydı?",
+            grLine: "Kayıt sayısı",
+            grUs: "ABD, kendi ölçeğinde",
+            grToday: "Bugün",
+            grPick: "Bir tarihteki sayılar için grafiğe dokunun.",
+            grSrc: 'Ekim 2026\'ya kadarki sayılar <a href="https://github.com/DMR-Database/database-beta">DMR-Database</a> arşivinden sayıldı; sonrası radioid.net.',
             pvH: "Türkiye'de DMR, il il",
             pvSub: "Her kare bir il. {t} kaydın şehir alanından ili anlaşılan {n} tanesi ({p}).",
             pvPick: "Sayısını görmek için bir ile dokunun.",
@@ -524,6 +556,13 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
             fmH: "The DMR world in flags",
             fmSub: "One flag for each of {n} countries, placed as on the map: the bigger the flag, the more records. The smallest are drawn slightly larger so they can be seen.",
             fmPick: "Tap a flag to see its count.",
+            grH: "Countries over the years",
+            grSub: "Where did today's top 10 countries by DMR records rank over the years?",
+            grLine: "Number of records",
+            grUs: "USA, on its own scale",
+            grToday: "Today",
+            grPick: "Tap the chart for the counts on a date.",
+            grSrc: 'Counts up to October 2026 come from the <a href="https://github.com/DMR-Database/database-beta">DMR-Database</a> archive, later ones from radioid.net.',
             pvH: "DMR in Turkey, by province",
             pvSub: "One square per province. The city field gives the province for {n} of {t} records ({p}).",
             pvPick: "Tap a province to see its count.",
@@ -662,6 +701,101 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
         document.getElementById("fm-pick").textContent = s.fmPick;
     }
 
+    // Yıllar içinde ülkeler: SVG'ler kutunun gerçek genişliğinde çizilir, dar ekranda yazı küçülmesin
+    const GROWTH_COLOURS = { GB: 1, DE: 2, CN: 3, IT: 4, ES: 5, TR: 6, BR: 7, US: 8 };
+    const dayNo = d => Date.parse(d) / 864e5;
+
+    function growthNames() {
+        const names = regionNames(), en = document.documentElement.lang === "en";
+        return cc => cc === "US" ? (en ? "USA" : "ABD") : (names && names.of(cc)) || cc;
+    }
+
+    const flagSvg = (cc, x, y, w) => `<image href='assets/flags/${cc.toLowerCase()}.webp' x="${x}" y="${y - w * .375}" width="${w}" height="${w * .75}"/>`
+        + `<rect x="${x}" y="${y - w * .375}" width="${w}" height="${w * .75}" fill="none" stroke="var(--fg)" stroke-opacity=".2"/>`;
+    const svgBox = (w, h, label, body) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${body}</svg>`;
+
+    function drawRanks(box, days, top, name) {
+        const s = strings(), W = box.clientWidth, small = W < 640, last = days[days.length - 1];
+        const cols = days.filter(d => d.slice(5, 7) === "07" && d !== last).slice(-7).concat(last)
+            .filter((d, i, a) => !small || (a.length - 1 - i) % 2 === 0 || i === 0).filter((d, i, a) => !small || a.length < 5 || i !== 1);
+        const ranks = cols.map(d => Object.keys(stats.growth[d]).sort((a, b) => stats.growth[d][b] - stats.growth[d][a]));
+        const deepest = Math.max(...top.map(cc => Math.max(...ranks.map(r => r.indexOf(cc) + 1))));
+        const fw = small ? 24 : 34, step = small ? 32 : 42, left = 34 + fw / 2, right = W - (small ? 118 : 215);
+        const x = i => left + i * (right - left) / (cols.length - 1), y = r => 44 + (r - 1) * step;
+        let out = "";
+        cols.forEach((d, i) => { out += `<text class="ax" x="${x(i)}" y="14" text-anchor="middle">${d === last ? s.grToday : (small ? "" : "07/") + d.slice(0, 4)}</text>`; });
+        for (let r = 1; r <= deepest; r++) out += `<text class="ax" x="22" y="${y(r) + 4}" text-anchor="end">${r}.</text>`;
+        for (const cc of [...top].sort((a, b) => (a === "TR") - (b === "TR"))) {
+            const p = ranks.map((r, i) => [x(i), y(r.indexOf(cc) + 1), r.includes(cc)]).filter(q => q[2]), me = cc === "TR";
+            const path = p.slice(1).reduce((d, b, i) => { const a = p[i], m = (a[0] + b[0]) / 2; return d + `C${m} ${a[1]} ${m} ${b[1]} ${b[0]} ${b[1]}`; }, `M${p[0][0]} ${p[0][1]}`);
+            out += `<path d="${path}" fill="none" stroke="var(${me ? "--accent" : "--hair"})" stroke-width="${me ? 6 : 3.5}"/>` + p.map(q => flagSvg(cc, q[0] - fw / 2, q[1], fw)).join("");
+            out += `<text class="${me ? "me" : ""}" x="${right + fw / 2 + 10}" y="${p[p.length - 1][1] + 5}"${small ? ' style="font-size:12px"' : ""}>${name(cc)}`
+                + (small ? "" : ` <tspan class="val">${num(stats.growth[last][cc])}</tspan>`) + "</text>";
+        }
+        box.innerHTML = svgBox(W, y(deepest) + step / 2, s.grSub, out);
+    }
+
+    function drawLines(box, days, list, name, height, colours) {
+        const W = box.clientWidth, small = W < 640, last = days[days.length - 1], get = (d, cc) => stats.growth[d][cc] || 0;
+        const max = Math.max(...list.map(cc => Math.max(...days.map(d => get(d, cc)))));
+        const pow = 10 ** Math.floor(Math.log10(max / 3)), unit = [1, 2, 5, 10].map(k => k * pow).find(k => max / k <= (height > 200 ? 5 : 3));
+        const top = Math.ceil(max / unit) * unit, left = 56, right = W - (small ? 92 : 215), bottom = height - 26;
+        const x = d => left + (dayNo(d) - dayNo(days[0])) / (dayNo(last) - dayNo(days[0])) * (right - left), y = n => bottom - n / top * (bottom - 12);
+        let out = "";
+        for (let t = 0; t <= top; t += unit) out += `<line class="gl" x1="${left}" x2="${right}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${left - 8}" y="${y(t) + 4}" text-anchor="end">${num(t)}</text>`;
+        const years = [];
+        for (let yr = +days[0].slice(0, 4) + 1; yr <= +last.slice(0, 4); yr++) years.push(yr);
+        const every = Math.ceil(years.length * 46 / (right - left));
+        years.forEach((yr, i) => { if (i % every === 0) out += `<text class="ax" x="${x(yr + "-01-01")}" y="${bottom + 20}" text-anchor="middle">${yr}</text>`; });
+        // sondaki etiketler üst üste binmesin
+        const tags = list.map(cc => ({ cc, y: y(get(last, cc)) })).sort((a, b) => a.y - b.y);
+        for (let k = 0; k < 200; k++) for (let i = 1; i < tags.length; i++) {
+            const over = 24 - (tags[i].y - tags[i - 1].y);
+            if (over > 0) { tags[i].y += over / 2; tags[i - 1].y -= over / 2; }
+        }
+        for (const { cc, y: ty } of tags.sort((a, b) => (a.cc === "TR") - (b.cc === "TR"))) {
+            const me = cc === "TR", c = `var(--series-${colours[cc]})`, end = y(get(last, cc));
+            out += `<polyline points="${days.filter(d => get(d, cc)).map(d => `${x(d)},${y(get(d, cc))}`).join(" ")}" fill="none" stroke="${c}" stroke-width="${me ? 3.5 : 2}" stroke-linejoin="round"/>`
+                + `<circle cx="${right}" cy="${end}" r="4" fill="${c}"/><path d="M${right + 5} ${end}L${right + 14} ${ty}" stroke="${c}" fill="none"/>` + flagSvg(cc, right + 16, ty, 24)
+                + `<text class="${me ? "me" : ""}" x="${right + 46}" y="${ty + 5}">${small ? "" : name(cc) + " "}<tspan class="val">${num(get(last, cc))}</tspan></text>`;
+        }
+        box.innerHTML = svgBox(W, height, strings().grLine, out + '<line class="at" y1="12" y2="' + bottom + '" visibility="hidden"/>');
+        box.pick = e => {
+            const r = box.getBoundingClientRect(), px = e.clientX - r.left;
+            return days.reduce((a, b) => Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a);
+        };
+        box.mark = d => { const l = box.querySelector(".at"); l.setAttribute("x1", x(d)); l.setAttribute("x2", x(d)); l.setAttribute("visibility", "visible"); };
+    }
+
+    let growthTop = [];
+
+    function renderGrowth() {
+        const data = stats && stats.growth;
+        document.getElementById("growth").hidden = !data;
+        if (!data) return;
+        const days = Object.keys(data).sort(), last = data[days[days.length - 1]], name = growthNames();
+        const top = Object.keys(last).sort((a, b) => last[b] - last[a]);
+        growthTop = top.slice(0, 8);
+        const colours = {}, used = growthTop.map(cc => GROWTH_COLOURS[cc]).filter(Boolean);
+        const free = [1, 2, 3, 4, 5, 6, 7, 8].filter(n => !used.includes(n));
+        growthTop.forEach(cc => { colours[cc] = GROWTH_COLOURS[cc] || free.shift(); });
+        drawRanks(document.getElementById("gr-rank"), days, top.slice(0, 10), name);
+        drawLines(document.getElementById("gr-line"), days, growthTop.filter(cc => cc !== "US"), name, 440, colours);
+        drawLines(document.getElementById("gr-us"), days, ["US"], name, 150, colours);
+        document.getElementById("gr-pick").textContent = strings().grPick;
+    }
+    for (const id of ["gr-line", "gr-us"]) for (const type of ["pointermove", "click"])
+        document.getElementById(id).addEventListener(type, e => {
+            const box = e.currentTarget;
+            if (!box.pick) return;
+            const d = box.pick(e), name = growthNames(), counts = stats.growth[d];
+            for (const other of ["gr-line", "gr-us"]) document.getElementById(other).mark(d);
+            const when = new Date(d).toLocaleDateString(document.documentElement.lang === "en" ? "en-GB" : "tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+            document.getElementById("gr-pick").innerHTML = `<b>${when}</b> · ` + growthTop.map(cc => `${name(cc)} ${num(counts[cc] || 0)}`).join(" · ");
+        });
+    let growthWidth = innerWidth;
+    addEventListener("resize", () => { if (innerWidth !== growthWidth) { growthWidth = innerWidth; renderGrowth(); } });
+
     // Plaka sırasıyla iller; altındaki ızgara Türkiye'nin kabaca yerleşimi (0: boş)
     const PROVINCES = ("Adana,Adıyaman,Afyon,Ağrı,Amasya,Ankara,Antalya,Artvin,Aydın,Balıkesir,Bilecik,Bingöl,Bitlis,Bolu,Burdur,Bursa,"
         + "Çanakkale,Çankırı,Çorum,Denizli,Diyarbakır,Edirne,Elazığ,Erzincan,Erzurum,Eskişehir,Gaziantep,Giresun,Gümüşhane,Hakkari,"
@@ -729,6 +863,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
         renderCounts();
         renderRows();
         renderFlags();
+        renderGrowth();
         renderProvinces();
         renderNames();
     }

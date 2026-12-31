@@ -7,7 +7,7 @@ Son güncelleme: 2026-12-31
 Üretim çalışıyor ve sağlıklı. Her gün radioid.net'ten altı bölge listesi ve ülke listeleri üretilip
 https://contacts.aprsagent.com adresinde yayınlanıyor (kesin saat yok, bkz. 8. iş);
 iş başarısız olursa `uretim-hatasi` etiketiyle issue açılıyor. Bozuk indirme mevcut çıktının
-üzerine yazamıyor. 133 test `generator.py`'den önce koşuyor.
+üzerine yazamıyor. 135 test `generator.py`'den önce koşuyor.
 
 Açık listede **yapılmayı bekleyen iş yok** — kalan tek madde bilinçli kararla beklemede
 (aşağıda gerekçesiyle). Yeni bir yön belirlenmeden buradan devam edilecek bir şey yok.
@@ -378,6 +378,12 @@ yüzden NXDN tablosunda bu sütunlar yok.
 **Bayraklı dünya (`flagmap.py`):** ülke başına bir bayrak, alanı kayıtla orantılı, yeri haritadaki yeri;
 en küçükler alt sınırda çizilir. Aynı sayılar aynı düzeni verir, hesap yaklaşık 3 sn. Genişliği %3'ü geçen
 bayraklar `assets/flags-large/`'tan (480x360) gelir; yeni ülkeye oraya da görsel gerekir (test arar).
+
+**Yıllar içinde ülkeler (`growth`):** en kalabalık 30 ülkenin DMR sayısı, her çeyreğin ilk günü ve bugün.
+2020-07 – 2026-10 arası `growth_seed.json`'dan: herkese açık `DMR-Database/database-beta` deposunun eski
+`DMRIds.dat` sürümlerinden sayıldı (ülke = ID'nin ilk üç hanesi). O deponun lisansı yok; dosyaları buraya
+alınmadı, yalnız ülke toplamları var. 2026-12-31'de ilk 16 ülkede radioid.net'ten farkı en çok %1.
+Arşivdeki ani düşüşlerin (Kanada ve Avustralya 2026-10, Rusya 2025) sebebi bilinmiyor.
 
 **İller (`provinces.py`):** şehir alanı serbest metin; il adı, yoksa tek ile ait ilçe adı aranır.
 2026-12-31 verisinde 8.942 kaydın 8.331'i (%93) eşleşti. Edremit, Ereğli gibi belirsizler bilerek dışarıda.

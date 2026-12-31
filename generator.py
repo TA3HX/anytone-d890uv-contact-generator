@@ -37,6 +37,8 @@ ABSOLUTE_FLOORS = {"dmr_world": 200_000, "nxdn_world": 10_000}
 NAME_MAX_LEN = 16
 OUTPUT_DIR = Path(__file__).parent / "output"
 HISTORY_SEED = Path(__file__).parent / "history_seed.json"
+GROWTH_SEED = Path(__file__).parent / "growth_seed.json"
+GROWTH_COUNTRIES = 30
 
 # stats.json'daki sayılar; geçmiş serisindeki sıra da bu.
 STAT_KEYS = ("dmr_turkey", "dmr_europe", "dmr_world",
@@ -414,6 +416,27 @@ def merge_history(baseline: dict | None, stats: dict, day: str) -> dict[str, lis
     return dict(sorted(history.items()))
 
 
+def merge_growth(baseline: dict | None, counts: dict[str, int], day: str) -> dict[str, dict[str, int]]:
+    """Ülkelerin DMR kayıtları {tarih: {kod: sayı}}: her çeyreğin ilk günü ve bugün.
+
+    Geçmişi growth_seed.json (2020-07 - 2026-10), sonrası yayındaki stats.json'dan gelir.
+    """
+    growth: dict[str, dict[str, int]] = {}
+    try:
+        growth.update(json.loads(GROWTH_SEED.read_text(encoding="utf-8")))
+    except (json.JSONDecodeError, OSError) as exc:
+        print(f"  Note: growth seed unavailable ({exc})")
+    previous = (baseline or {}).get("growth")
+    if isinstance(previous, dict):
+        growth.update({d: v for d, v in previous.items() if isinstance(v, dict)})
+    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    growth[day] = dict(ranked[:GROWTH_COUNTRIES])
+    firsts: dict[str, str] = {}
+    for d in sorted(growth):
+        firsts.setdefault(f"{d[:4]}-{(int(d[5:7]) - 1) // 3}", d)
+    return {d: growth[d] for d in sorted({*firsts.values(), day})}
+
+
 def province_counts(records: list[dict]) -> dict[str, int]:
     """{plaka: kayıt}; ili anlaşılamayan kayıtlar sayılmaz."""
     plates = (provinces.plate_of(r["city"]) for r in records)
@@ -540,9 +563,11 @@ def main() -> None:
     # aldığı için taze tarihin eski sayılarla eşleşmesi artık mümkün değil.
     # Sayfadaki grafiklerin verisi de burada: ayrı dosya olsa yayın betiğine de eklemek gerekirdi.
     now = datetime.now(timezone.utc)
+    dmr_counts = {c: len(rs) for c, rs in dmr_by.items()}
     payload = dict(stats, generated_at=now.strftime("%Y-%m-%d %H:%M UTC"),
                    history=merge_history(baseline, stats, now.strftime("%Y-%m-%d")),
-                   flags=flagmap.layout({c: len(rs) for c, rs in dmr_by.items()}),
+                   growth=merge_growth(baseline, dmr_counts, now.strftime("%Y-%m-%d")),
+                   flags=flagmap.layout(dmr_counts),
                    provinces=province_counts(dmr_turkey),
                    names={"tr": top_names(dmr_turkey), "world": top_names(dmr_records)})
     with open(OUTPUT_DIR / "stats.json", "w") as f:

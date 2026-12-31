@@ -600,3 +600,17 @@ def test_every_country_has_a_place_and_a_large_flag():
     for code in g.NAMES:
         assert code in g.flagmap.CENTRES, f"{code} flagmap.py'de yok"
         assert (root / "assets" / "flags-large" / f"{code.lower()}.webp").is_file(), code
+
+
+def test_growth_keeps_one_point_per_quarter_and_today():
+    counts = {f"{a}{b}": 1000 - i for i, (a, b) in enumerate((a, b) for a in "ABCDEF" for b in "ABCDEFGH")}
+    old = {"growth": {"2030-01-02": {"US": 5}, "2030-02-10": {"US": 6}, "2030-04-01": {"US": 7}, "2030-04-09": {"US": 8}}}
+    growth = g.merge_growth(old, counts, "2030-05-05")
+    assert [d for d in growth if d > "2030"] == ["2030-01-02", "2030-04-01", "2030-05-05"]
+    assert growth["2020-07-01"]["TR"] == 1996
+    assert len(growth["2030-05-05"]) == g.GROWTH_COUNTRIES and "AA" in growth["2030-05-05"]
+
+
+def test_growth_starts_from_the_seed_without_a_baseline():
+    growth = g.merge_growth(None, {"US": 1}, "2030-01-01")
+    assert len(growth) == 27 and list(growth) == sorted(growth)
