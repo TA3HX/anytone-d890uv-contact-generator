@@ -347,6 +347,14 @@ eklenirse `assets/flags/` altına bayrağı da gerekir (test bunu arar).
 **Yayın:** sunucudaki yayın betiği `countries/` ve `countries.json`'u da kopyalıyor; `generate.yml`
 de öyle. Bayraklar flag-icons'tan (MIT, `assets/flags/LICENSE`).
 
+**Avrupa ve Dünya simgeleri (2026-12-31):** `assets/region-europe.webp` ve `assets/region-world.webp`,
+bayraklarla aynı ölçüde (96x72). flag-icons'tan değil, bu depo için çizildi.
+
+**Geçmiş sayılar (2026-12-31):** `stats.json` yalnız son üretimi tutar, günlük seri hiçbir yerde
+saklanmıyor. GitHub Actions günlükleri 90 gün durduğu için 2026-10-02'den itibaren 89 günün altı liste
+sayısı oradan okundu (eksik: 2026-12-02, 2026-12-15); seri şimdilik yalnız yerelde, `output/history.json`.
+Ülke sayıları günlüklerde yok.
+
 ## Ölçülen sonuç (2026-09-07 verisi)
 
 | Liste | Kayıt |
