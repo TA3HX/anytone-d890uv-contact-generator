@@ -23,7 +23,9 @@ Bu makinede `gh` yok; durum GitHub REST API'sinden anonim okunuyor:
 `Invoke-RestMethod https://api.github.com/repos/TA3HRJ/anytone-d890uv-contact-generator/actions/runs?per_page=10`.
 
 **Yayın (2026-12-28'den beri):** site kendi sunucusunda; push edilen `master` yaklaşık 10 dakikada
-kendiliğinden yayınlanıyor. Aşağıdaki elle yayın yalnız yedek GitHub Pages içindir.
+kendiliğinden yayınlanıyor. **Tuzak:** bu yalnız sayfayı günceller; listeler ve `stats.json` günde bir
+kez (05:23 UTC) üretilir. `stats.json`'a yeni alan ekleyen bir değişiklik, üretim yeniden koşana kadar
+sayfada boş görünür: sunucudaki günlük iş bir kez elle başlatılmalı. Aşağıdaki elle yayın yalnız yedek GitHub Pages içindir.
 
 **Elle yayın (Pages, push tetiklemez):** kullanıcının Chrome'unda GitHub oturumu açık;
 Claude in Chrome ile Actions → Generate Contact Lists → Run workflow'a basılabiliyor.
