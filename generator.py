@@ -1,4 +1,4 @@
-"""Anytone D890UV Contact List Generator — radioid.net to CPS-compatible CSV."""
+"""AnyTone Contact List Generator — radioid.net to CPS-compatible CSV."""
 from __future__ import annotations
 
 import csv

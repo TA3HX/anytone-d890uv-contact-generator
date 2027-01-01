@@ -372,8 +372,16 @@ sayılarının geçmişi yok. Sayfa en çok 3 günlük boşluğu tolere eder, da
 **"En az" ifadesi:** fark net artıştır; silinen kayıtlar yüzünden gerçek eksik bundan az olamaz.
 
 **Kapasiteler:** D878UV 200.000, D878UVII 500.000: AnyTone D878UV serisi kılavuzundaki model tablosu.
-D890UV 500.000: satıcı ürün sayfası (üretici kılavuzunda doğrulanmadı). NXDN sınırı bulunamadı, o
-yüzden NXDN tablosunda bu sütunlar yok.
+D868UV 200.000 (aynı tablo; 1.24 sürümlü eski programlama rehberi 150.000 yazıyor).
+D890UV, D168UV, D878UVII PLUS 500.000; D878UV ve PLUS 200.000; D578UV'nin bütün türleri 500.000:
+AnyTone model karşılaştırma tablosu (repo dışında). D578UV'yi AnyTone kılavuzu A4.210521 de doğruluyor;
+bazı satıcıların yazdığı 200.000 bu iki kaynakla çelişiyor. NXDN'i yalnız D890UV destekliyor. NXDN sınırı bulunamadı, o yüzden NXDN tablosunda bu
+sütunlar yok.
+
+**Model uyumu (2027-01-01):** DMR CSV başlığı, AnyTone CPS'i için yayımlanan başka bir listeninkiyle
+birebir aynı; 578, 868 ve 878 CPS'lerinin aynı dosyayı aldığını iki ayrı liste yayıncısı yazıyor.
+D890UV CPS'i D868UV, D878UV, D878UVII, D578UV ve D168UV dosyalarını açan modüller içeriyor. D168UV için
+CSV başlığı ayrıca doğrulanmadı. İçe aktarma yalnız D890UV'de denendi.
 
 **Bayraklı dünya (`flagmap.py`):** ülke başına bir bayrak, alanı kayıtla orantılı, yeri haritadaki yeri;
 en küçükler alt sınırda çizilir. Aynı sayılar aynı düzeni verir, hesap yaklaşık 3 sn. Genişliği %3'ü geçen
@@ -384,6 +392,9 @@ bayraklar `assets/flags-large/`'tan (480x360) gelir; yeni ülkeye oraya da görs
 `DMRIds.dat` sürümlerinden sayıldı (ülke = ID'nin ilk üç hanesi). O deponun lisansı yok; dosyaları buraya
 alınmadı, yalnız ülke toplamları var. 2026-12-31'de ilk 16 ülkede radioid.net'ten farkı en çok %1.
 Arşivdeki ani düşüşlerin (Kanada ve Avustralya 2026-10, Rusya 2025) sebebi bilinmiyor.
+
+**Paylaşım kartı:** `assets/og.png` (1200x630), `assets/compare/01.webp` üzerine başlık yazılarak yapıldı. Sayfanın
+adı değişirse görsel, `og:title` ve aprsagent.com ana sayfasındaki kart da değişmeli.
 
 **İller (`provinces.py`):** şehir alanı serbest metin; il adı, yoksa tek ile ait ilçe adı aranır.
 2026-12-31 verisinde 8.942 kaydın 8.331'i (%93) eşleşti. Edremit, Ereğli gibi belirsizler bilerek dışarıda.

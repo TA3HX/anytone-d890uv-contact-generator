@@ -10,8 +10,20 @@ document.documentElement.lang=l==="en"?"en":"tr";
 /* koyu seçmiş ziyaretçide tarayıcı çubuğu da koyu açılsın; CSS henüz yüklenmediği için
    değer family.css [data-theme="dark"] --bg'den elle kopya */
 var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.content="#1b1a16";})();</script>
-    <title>AnyTone D890UV kişi listeleri</title>
-    <meta name="description" content="AnyTone D890UV ve D878UV için radioid.net'ten her gün üretilen, CPS'e aktarılmaya hazır DMR ve NXDN kişi listeleri.">
+    <title>AnyTone kişi listeleri</title>
+    <meta name="description" content="AnyTone D890UV, D878UV, D868UV, D168UV ve D578UV için radioid.net'ten her gün üretilen, CPS'e aktarılmaya hazır DMR ve NXDN kişi listeleri.">
+    <link rel="canonical" href="https://contacts.aprsagent.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="APRS-Agent">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:url" content="https://contacts.aprsagent.com/">
+    <meta property="og:title" content="AnyTone için DMR ve NXDN kişi listeleri">
+    <meta property="og:description" content="Telsizinizde numara yerine isim görün. Her gün yenilenir, CPS'e aktarılmaya hazırdır.">
+    <meta property="og:image" content="https://contacts.aprsagent.com/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Aynı çağrı iki telsiz ekranında: solda ham liste, sağda bu liste">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="family.css">
     <style>
         /* Yalnızca bu sayfaya özgü parçalar; renk ve yazı family.css değişkenlerinden. */
@@ -54,6 +66,8 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
         .lists td.gap { text-align: right; white-space: nowrap; }
         .gap b { font-family: var(--mono); }
         .fit { white-space: nowrap; }
+        .stat th.cap b { display: block; color: var(--fg); white-space: nowrap; }
+        .capnote { margin: 12px 0 0; font-size: 14px; color: var(--fg2); }
         .fit b { color: var(--ok); }
         .fit.no b { color: var(--accent); }
         .fit i { font: 14px var(--mono); color: var(--fg2); margin-left: 6px; }
@@ -124,7 +138,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
             .stat td.gap, .stat td.fit { grid-column: 1 / -1; display: flex; gap: 8px; font-size: 14px; }
             .stat td.gap { order: 1; }
             .stat td.fit { order: 2; }
-            .lists.stat .ml { display: inline; flex: 1; text-align: left; }
+            .lists.stat .ml { display: inline; flex: 1; text-align: left; white-space: normal; }
         }
     </style>
 </head>
@@ -152,11 +166,11 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
 
 <main>
     <div class="wrap hero">
-        <h1 data-i="h1">AnyTone D890UV kişi listeleri</h1>
-        <p class="lede" data-i="lede">radioid.net verisinden DMR ve NXDN kişi listeleri; AnyTone CPS'e aktarılmaya hazır.</p>
+        <h1 data-i="h1">AnyTone kişi listeleri</h1>
+        <p class="lede" data-i="lede">Arayanın numarası yerine adını, şehrini ve ülkesini görün. DMR ve NXDN listeleri her gün yenilenir, CPS'e aktarılmaya hazırdır.</p>
         <ul class="kv">
             <li><b data-i="kvScreen">Ekran</b><span data-i="kvScreenV">Yalnızca düz ASCII: Türkçe, Almanca, Kiril, CJK ve diğer karakterler en yakın Latin harfine çevrilir. İsimler 16 karakterlik ekrana sığar.</span></li>
-            <li><b data-i="kvRadios">Telsizler</b><span data-i="kvRadiosV">D890UV, ayrıca D878UV</span></li>
+            <li><b data-i="kvRadios">Telsizler</b><span data-i="kvRadiosV">DMR: D890UV, D878UV, D878UVII, D868UV, D168UV, D578UV. NXDN: D890UV.</span></li>
             <li><b data-i="kvSource">Kaynak</b><span data-i="kvSourceV"><a href="https://radioid.net/database/dumps">radioid.net</a> veri dökümleri, günde bir kez yeniden üretilir</span></li>
             <li><b data-i="kvBuild">Son üretim</b><span id="generated_at">—</span></li>
         </ul>
@@ -174,32 +188,33 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
                     <button type="button" data-days="90" data-i="d90">3 ay önce</button>
                 </span></div>
             <table class="lists stat">
-                <tr><th data-i="thRegion">Bölge</th><th class="num" data-i="thRecords">Kayıt</th><th class="num" data-i="thGap">Sizde eksik</th><th>D890UV · D878UVII</th><th data-i="thOld">D878UV (ilk nesil)</th><th><span hidden data-i="dl">İndir</span></th></tr>
+                <tr><th data-i="thRegion">Bölge</th><th class="num" data-i="thRecords">Kayıt</th><th class="num" data-i="thGap">Sizde eksik</th><th class="cap"><b data-i="cap5">500.000 kişilik</b>D890UV · D878UVII<br>D168UV · D578UV</th><th class="cap"><b data-i="cap2">200.000 kişilik</b>D878UV<br>D868UV</th><th><span hidden data-i="dl">İndir</span></th></tr>
                 <tr>
                     <td><img class="flag" src="assets/flags/tr.webp" width="24" height="18" alt=""><span data-i="tr">Türkiye</span></td>
                     <td class="count" id="dmr_turkey">-</td>
                     <td class="gap"><span class="ml" data-i="thGap">Sizde eksik</span><span data-gap="dmr_turkey">–</span></td>
-                    <td class="fit"><span class="ml">D890UV · D878UVII</span><span data-fit="dmr_turkey" data-cap="500000">–</span></td>
-                    <td class="fit"><span class="ml" data-i="thOld">D878UV (ilk nesil)</span><span data-fit="dmr_turkey" data-cap="200000">–</span></td>
+                    <td class="fit"><span class="ml">D890UV · D878UVII · D168UV · D578UV</span><span data-fit="dmr_turkey" data-cap="500000">–</span></td>
+                    <td class="fit"><span class="ml">D878UV · D868UV</span><span data-fit="dmr_turkey" data-cap="200000">–</span></td>
                     <td class="dl"><a class="btn s sm" href="DMR%20Digital%20Contact%20List%20-%20Turkey.csv" download data-i="dl" data-i-aria="dlDmrTr" aria-label="DMR Türkiye CSV indir">İndir</a></td>
                 </tr>
                 <tr>
                     <td><img class="flag" src="assets/region-europe.webp" width="24" height="18" alt=""><span data-i="eu">Avrupa</span></td>
                     <td class="count" id="dmr_europe">-</td>
                     <td class="gap"><span class="ml" data-i="thGap">Sizde eksik</span><span data-gap="dmr_europe">–</span></td>
-                    <td class="fit"><span class="ml">D890UV · D878UVII</span><span data-fit="dmr_europe" data-cap="500000">–</span></td>
-                    <td class="fit"><span class="ml" data-i="thOld">D878UV (ilk nesil)</span><span data-fit="dmr_europe" data-cap="200000">–</span></td>
+                    <td class="fit"><span class="ml">D890UV · D878UVII · D168UV · D578UV</span><span data-fit="dmr_europe" data-cap="500000">–</span></td>
+                    <td class="fit"><span class="ml">D878UV · D868UV</span><span data-fit="dmr_europe" data-cap="200000">–</span></td>
                     <td class="dl"><a class="btn s sm" href="DMR%20Digital%20Contact%20List%20-%20Europe.csv" download data-i="dl" data-i-aria="dlDmrEu" aria-label="DMR Avrupa CSV indir">İndir</a></td>
                 </tr>
                 <tr>
                     <td><img class="flag" src="assets/region-world.webp" width="24" height="18" alt=""><span data-i="world">Dünya</span></td>
                     <td class="count" id="dmr_world">-</td>
                     <td class="gap"><span class="ml" data-i="thGap">Sizde eksik</span><span data-gap="dmr_world">–</span></td>
-                    <td class="fit"><span class="ml">D890UV · D878UVII</span><span data-fit="dmr_world" data-cap="500000">–</span></td>
-                    <td class="fit"><span class="ml" data-i="thOld">D878UV (ilk nesil)</span><span data-fit="dmr_world" data-cap="200000">–</span></td>
+                    <td class="fit"><span class="ml">D890UV · D878UVII · D168UV · D578UV</span><span data-fit="dmr_world" data-cap="500000">–</span></td>
+                    <td class="fit"><span class="ml">D878UV · D868UV</span><span data-fit="dmr_world" data-cap="200000">–</span></td>
                     <td class="dl"><a class="btn s sm" href="DMR%20Digital%20Contact%20List%20-%20World.csv" download data-i="dl" data-i-aria="dlDmrWorld" aria-label="DMR Dünya CSV indir">İndir</a></td>
                 </tr>
             </table>
+            <p class="capnote" data-i="capNote">PLUS, PRO ve III sürümlerinin kapasitesi kendi modeliyle aynıdır: D878UV PLUS 200.000, D878UVII PLUS 500.000.</p>
         </div>
     </section>
 
@@ -256,8 +271,8 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
 
     <section id="compare">
         <div class="wrap">
-            <h2 data-i="cmpH">Telsiz ekranında fark</h2>
-            <p class="sub" data-i="cmpSub">Aynı çağrı, iki telsiz: solda radioid.net'in dosyası olduğu gibi, sağda bu liste. Telsiz ASCII dışı harfleri gösteremiyor; ülke de ham dosyada hiç görünmüyor. Radio ID ve çağrı işaretleri gizlendi.</p>
+            <h2 data-i="cmpH">Ham liste ve bu liste, telsiz ekranında</h2>
+            <p class="sub" data-i="cmpSub">Solda radioid.net'in ham dosyası, sağda bu liste. Bozuk harfler düzelir, ülke görünür. Kimlik bilgileri gizlendi.</p>
             <figure class="cmp">
                 <img id="cmp-img" src="assets/compare/01.webp" width="1000" height="420" loading="lazy" alt="">
                 <figcaption>
@@ -274,12 +289,12 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
 
     <section id="import">
         <div class="wrap">
-            <h2 data-i="importH">İçe aktarma</h2>
+            <h2 data-i="importH">Listeyi telsize yükleme</h2>
             <ol class="steps">
                 <li><span data-i="step1">Bölgenize ait CSV dosyasını indirin.</span></li>
                 <li><span data-i="step2">AnyTone CPS yazılımını açın.</span></li>
                 <li><span data-i="step3">DMR için <strong>DMR &gt; Digital Contact List</strong>, NXDN için <strong>NX &gt; NX Digital Contact List</strong> menüsüne gidin.</span></li>
-                <li><span data-i="step4"><strong>Tool &gt; Import</strong> ile CSV dosyasını seçin.</span></li>
+                <li><span data-i="step4"><strong>Tool &gt; Import</strong> ile CSV dosyasını seçin. Diğer modellerin CPS'inde menü farklıdır: <strong>Tool &gt; Import &gt; Digital Contact List</strong>.</span></li>
                 <li><span data-i="step5">Codeplug'ı telsize yazın.</span></li>
             </ol>
         </div>
@@ -287,7 +302,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
 
     <section id="flags" hidden>
         <div class="wrap">
-            <h2 data-i="fmH">Bayraklarla DMR dünyası</h2>
+            <h2 data-i="fmH">Hangi ülkede kaç DMR kaydı var?</h2>
             <p class="sub" id="fm-sub"></p>
             <div class="fmap" id="fmap"></div>
             <p class="pick" id="fm-pick" aria-live="polite"></p>
@@ -296,11 +311,11 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
 
     <section id="growth" hidden>
         <div class="wrap">
-            <h2 data-i="grH">Yıllar içinde ülkeler</h2>
+            <h2 data-i="grH">Ülkelerin DMR sıralaması, 2020'den bugüne</h2>
             <p class="sub" data-i="grSub">DMR kaydı en çok olan 10 ülke yıllar içinde kaçıncıydı?</p>
             <div class="names"><div id="gr-rank"></div></div>
             <div class="names gr-lines">
-                <h3 data-i="grLine">Kayıt sayısı</h3><div id="gr-line"></div>
+                <h3 data-i="grLine">DMR kayıt sayısı</h3><div id="gr-line"></div>
                 <h3 data-i="grUs">ABD, kendi ölçeğinde</h3><div id="gr-us"></div>
                 <p class="pick" id="gr-pick" aria-live="polite"></p>
             </div>
@@ -310,7 +325,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
 
     <section id="provinces" hidden>
         <div class="wrap">
-            <h2 data-i="pvH">Türkiye'de DMR, il il</h2>
+            <h2 data-i="pvH">Türkiye'de illere göre DMR kayıtları</h2>
             <p class="sub" id="pv-sub"></p>
             <div class="tmap" id="tmap"></div>
             <div class="key"><span><i class="l1"></i>1–25</span><span><i class="l2"></i>26–50</span><span><i class="l3"></i>51–100</span><span><i class="l4"></i>101–250</span><span><i class="l5"></i>251+</span></div>
@@ -320,8 +335,8 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
 
     <section id="names" hidden>
         <div class="wrap">
-            <h2 data-i="nmH">Frekansta en çok duyulan adlar</h2>
-            <p class="sub" data-i="nmSub">DMR kayıtlarında ilk ad; her çağrı işareti bir kez sayıldı.</p>
+            <h2 data-i="nmH">DMR kayıtlarında en sık adlar</h2>
+            <p class="sub" data-i="nmSub">Kayıtlardaki ilk adlar; her çağrı işareti bir kez sayıldı.</p>
             <div class="two">
                 <div class="names"><h3><img class="flag" src="assets/flags/tr.webp" width="24" height="18" alt=""><span data-i="tr">Türkiye</span></h3><div id="nm-tr"></div></div>
                 <div class="names"><h3><img class="flag" src="assets/region-world.webp" width="24" height="18" alt=""><span data-i="world">Dünya</span></h3><div id="nm-world"></div></div>
@@ -336,7 +351,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
                 tescilli ticari markalarıdır ve yalnızca tanımlama amacıyla kullanılır.</p>
             <p data-i="tm2">APRS<sup class="tm">®</sup>, APRS Software ile APRS'i tasarlayan ve bu protokolü amatör
                 telsizciliğe kazandıran Bob Bruninga WB4APR'ın (SK) tescilli markasıdır.</p>
-            <p data-i="tm3">AnyTone, D890UV ve D878UV de sahibinin ticari markaları ya da tescilli ticari markaları
+            <p data-i="tm3">AnyTone, D890UV, D878UV, D868UV, D168UV ve D578UV de sahibinin ticari markaları ya da tescilli ticari markaları
                 olabilir. Bu proje, radioid.net dahil adı geçen hiçbir kurum ya da üreticiyle bağlantılı değildir;
                 onlar tarafından desteklenmez, onaylanmaz ya da sponsor edilmez. Lisans bu adlar üzerinde herhangi
                 bir hak vermez.</p>
@@ -348,7 +363,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
                     vermeden değişebilir.</li>
                 <li data-i="disc2">Doğruluk ve güncellik radioid.net'e bağlıdır. Bu listelerdeki kişisel verilerin
                     kullanım koşulları radioid.net'e aittir; listeler yalnızca amatör telsiz kullanımı içindir.
-                    AnyTone ve D890UV sahibinin ticari markalarıdır.</li>
+                    AnyTone ve model adları sahibinin ticari markalarıdır.</li>
                 <li data-i="disc3">Dış bağlantılar üçüncü taraf sitelere gider; içeriklerinden bu site sorumlu
                     değildir.</li>
                 <li data-i="disc4">Bilgiler "olduğu gibi" sunulur. Doğruluk, eksiksizlik ya da belirli bir amaca
@@ -367,12 +382,12 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
             <a href="https://coax.aprsagent.com/" data-i="famCoax">Kablo veritabanı</a>
             <a href="https://repeaters.aprsagent.com/" data-i="famRep">Röleler</a>
             <a href="https://sinav.aprsagent.com/" data-i="famExam">Sınav hazırlık</a>
-            <a href="https://contacts.aprsagent.com/" aria-current="page" data-i="famContacts">AnyTone rehber</a>
+            <a href="https://contacts.aprsagent.com/" aria-current="page" data-i="famContacts">AnyTone kişi listeleri</a>
             <a href="https://qsoready.aprsagent.com/">QSO Ready</a>
         </nav>
         <div class="fam-line">
             <span data-i="famLicence">Kod MIT · veri: <a href="https://radioid.net/">radioid.net</a></span>
-            <a href="#import" data-i="importH">İçe aktarma</a>
+            <a href="#import" data-i="importH">Listeyi telsize yükleme</a>
             <a href="https://github.com/TA3HRJ/anytone-d890uv-contact-generator" rel="noopener">GitHub</a>
             <span class="sp"></span>
             <span data-i="famOp">İşleten: <a href="https://www.qrz.com/db/TA3HX" rel="noopener">TA3HX</a></span>
@@ -388,14 +403,14 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
     // kullanılıyor. Anahtarı sözlükte olmayan öğe olduğu gibi kalır, boşalmaz.
     const STRINGS = {
         tr: {
-            title: "AnyTone D890UV kişi listeleri",
-            desc: "AnyTone D890UV ve D878UV için radioid.net'ten her gün üretilen, CPS'e aktarılmaya hazır DMR ve NXDN kişi listeleri.",
-            h1: "AnyTone D890UV kişi listeleri",
-            lede: "radioid.net verisinden DMR ve NXDN kişi listeleri; AnyTone CPS'e aktarılmaya hazır.",
+            title: "AnyTone kişi listeleri",
+            desc: "AnyTone D890UV, D878UV, D868UV, D168UV ve D578UV için radioid.net'ten her gün üretilen, CPS'e aktarılmaya hazır DMR ve NXDN kişi listeleri.",
+            h1: "AnyTone kişi listeleri",
+            lede: "Arayanın numarası yerine adını, şehrini ve ülkesini görün. DMR ve NXDN listeleri her gün yenilenir, CPS'e aktarılmaya hazırdır.",
             kvScreen: "Ekran",
             kvScreenV: "Yalnızca düz ASCII: Türkçe, Almanca, Kiril, CJK ve diğer karakterler en yakın Latin harfine çevrilir. İsimler 16 karakterlik ekrana sığar.",
             kvRadios: "Telsizler",
-            kvRadiosV: "D890UV, ayrıca D878UV",
+            kvRadiosV: "DMR: D890UV, D878UV, D878UVII, D868UV, D168UV, D578UV. NXDN: D890UV.",
             kvSource: "Kaynak",
             kvSourceV: '<a href="https://radioid.net/database/dumps">radioid.net</a> veri dökümleri, günde bir kez yeniden üretilir',
             kvBuild: "Son üretim",
@@ -420,32 +435,32 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
             ccAll: "Tümünü göster ({n} ülke)",
             ccN: "{n} ülke",
             ccNone: "Bu adda ülke yok.",
-            importH: "İçe aktarma",
+            importH: "Listeyi telsize yükleme",
             step1: "Bölgenize ait CSV dosyasını indirin.",
             step2: "AnyTone CPS yazılımını açın.",
             step3: "DMR için <strong>DMR &gt; Digital Contact List</strong>, NXDN için <strong>NX &gt; NX Digital Contact List</strong> menüsüne gidin.",
-            step4: "<strong>Tool &gt; Import</strong> ile CSV dosyasını seçin.",
+            step4: "<strong>Tool &gt; Import</strong> ile CSV dosyasını seçin. Diğer modellerin CPS'inde menü farklıdır: <strong>Tool &gt; Import &gt; Digital Contact List</strong>.",
             step5: "Codeplug'ı telsize yazın.",
             tmH: "Ticari markalar",
             tm1: "Bu sitede geçen marka, ürün, kurum ve şirket adları sahiplerinin ticari markaları ya da tescilli ticari markalarıdır ve yalnızca tanımlama amacıyla kullanılır.",
             tm2: 'APRS<sup class="tm">®</sup>, APRS Software ile APRS\'i tasarlayan ve bu protokolü amatör telsizciliğe kazandıran Bob Bruninga WB4APR\'ın (SK) tescilli markasıdır.',
-            tm3: "AnyTone, D890UV ve D878UV de sahibinin ticari markaları ya da tescilli ticari markaları olabilir. Bu proje, radioid.net dahil adı geçen hiçbir kurum ya da üreticiyle bağlantılı değildir; onlar tarafından desteklenmez, onaylanmaz ya da sponsor edilmez. Lisans bu adlar üzerinde herhangi bir hak vermez.",
+            tm3: "AnyTone, D890UV, D878UV, D868UV, D168UV ve D578UV de sahibinin ticari markaları ya da tescilli ticari markaları olabilir. Bu proje, radioid.net dahil adı geçen hiçbir kurum ya da üreticiyle bağlantılı değildir; onlar tarafından desteklenmez, onaylanmaz ya da sponsor edilmez. Lisans bu adlar üzerinde herhangi bir hak vermez.",
             discH: "Sorumluluk reddi",
             disc1: "Listeler radioid.net'in herkese açık veri dökümlerinden otomatik derlenir. İsimler ASCII'ye çevrilip 16 karaktere kısaltıldığı için kaynaktan farklı olabilir; kaynak da haber vermeden değişebilir.",
-            disc2: "Doğruluk ve güncellik radioid.net'e bağlıdır. Bu listelerdeki kişisel verilerin kullanım koşulları radioid.net'e aittir; listeler yalnızca amatör telsiz kullanımı içindir. AnyTone ve D890UV sahibinin ticari markalarıdır.",
+            disc2: "Doğruluk ve güncellik radioid.net'e bağlıdır. Bu listelerdeki kişisel verilerin kullanım koşulları radioid.net'e aittir; listeler yalnızca amatör telsiz kullanımı içindir. AnyTone ve model adları sahibinin ticari markalarıdır.",
             disc3: "Dış bağlantılar üçüncü taraf sitelere gider; içeriklerinden bu site sorumlu değildir.",
             disc4: "Bilgiler \"olduğu gibi\" sunulur. Doğruluk, eksiksizlik ya da belirli bir amaca uygunluk konusunda hiçbir garanti verilmez ve kullanımdan doğabilecek zararlardan sorumluluk kabul edilmez.",
             famTools: "Telsizci araçları",
             famCoax: "Kablo veritabanı",
             famRep: "Röleler",
             famExam: "Sınav hazırlık",
-            famContacts: "AnyTone rehber",
+            famContacts: "AnyTone kişi listeleri",
             famLicence: 'Kod MIT · veri: <a href="https://radioid.net/">radioid.net</a>',
             famOp: 'İşleten: <a href="https://www.qrz.com/db/TA3HX" rel="noopener">TA3HX</a>',
             famLegal: "Marka ve ürün adları sahiplerinindir; bu site hiçbir kurum ya da üreticiyle bağlantılı değildir. Bilgiler bilgi amaçlıdır, garanti verilmez.",
             famLegalLink: "Ticari markalar ve sorumluluk reddi",
-            cmpH: "Telsiz ekranında fark",
-            cmpSub: "Aynı çağrı, iki telsiz: solda radioid.net'in dosyası olduğu gibi, sağda bu liste. Telsiz ASCII dışı harfleri gösteremiyor; ülke de ham dosyada hiç görünmüyor. Radio ID ve çağrı işaretleri gizlendi.",
+            cmpH: "Ham liste ve bu liste, telsiz ekranında",
+            cmpSub: "Solda radioid.net'in ham dosyası, sağda bu liste. Bozuk harfler düzelir, ülke görünür. Kimlik bilgileri gizlendi.",
             cmpPrev: "Önceki örnek",
             cmpNext: "Sonraki örnek",
             cmpAlt: "Telsiz ekranı karşılaştırması",
@@ -457,36 +472,38 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
             d90: "3 ay önce",
             thGap: "Sizde eksik",
             gap: "en az <b>{n}</b> kayıt",
-            thOld: "D878UV (ilk nesil)",
+            cap5: "500.000 kişilik",
+            cap2: "200.000 kişilik",
+            capNote: "PLUS, PRO ve III sürümlerinin kapasitesi kendi modeliyle aynıdır: D878UV PLUS 200.000, D878UVII PLUS 500.000.",
             fitYes: "✓ sığar",
             fitNo: "✕ sığmaz",
             pct: "%{n}",
             rec: "{n} kayıt",
-            fmH: "Bayraklarla DMR dünyası",
+            fmH: "Hangi ülkede kaç DMR kaydı var?",
             fmSub: "{n} ülkenin her birine tek bayrak, haritadaki yerinde: bayrak büyüdükçe kayıt artar. En küçükler görünsün diye biraz büyük çizildi.",
             fmPick: "Sayısını görmek için bir bayrağa dokunun.",
-            grH: "Yıllar içinde ülkeler",
+            grH: "Ülkelerin DMR sıralaması, 2020'den bugüne",
             grSub: "DMR kaydı en çok olan 10 ülke yıllar içinde kaçıncıydı?",
-            grLine: "Kayıt sayısı",
+            grLine: "DMR kayıt sayısı",
             grUs: "ABD, kendi ölçeğinde",
             grToday: "Bugün",
             grPick: "Bir tarihteki sayılar için grafiğe dokunun.",
             grSrc: 'Ekim 2026\'ya kadarki sayılar <a href="https://github.com/DMR-Database/database-beta">DMR-Database</a> arşivinden sayıldı; sonrası radioid.net.',
-            pvH: "Türkiye'de DMR, il il",
+            pvH: "Türkiye'de illere göre DMR kayıtları",
             pvSub: "Her kare bir il. {t} kaydın şehir alanından ili anlaşılan {n} tanesi ({p}).",
             pvPick: "Sayısını görmek için bir ile dokunun.",
-            nmH: "Frekansta en çok duyulan adlar",
-            nmSub: "DMR kayıtlarında ilk ad; her çağrı işareti bir kez sayıldı."
+            nmH: "DMR kayıtlarında en sık adlar",
+            nmSub: "Kayıtlardaki ilk adlar; her çağrı işareti bir kez sayıldı."
         },
         en: {
-            title: "AnyTone D890UV contact lists",
-            desc: "DMR and NXDN contact lists for the AnyTone D890UV and D878UV, built daily from radioid.net and ready to import into the CPS.",
-            h1: "AnyTone D890UV contact lists",
-            lede: "DMR and NXDN contact lists from radioid.net, ready to import into the AnyTone CPS.",
+            title: "AnyTone contact lists",
+            desc: "DMR and NXDN contact lists for the AnyTone D890UV, D878UV, D868UV, D168UV and D578UV, built daily from radioid.net and ready to import into the CPS.",
+            h1: "AnyTone contact lists",
+            lede: "See the caller's name, city and country instead of a number. The DMR and NXDN lists are rebuilt every day and ready to import into the CPS.",
             kvScreen: "Screen",
             kvScreenV: "Plain ASCII only: Turkish, German, Cyrillic, CJK and other characters are transliterated. Names fit the 16-character display.",
             kvRadios: "Radios",
-            kvRadiosV: "D890UV, also D878UV",
+            kvRadiosV: "DMR: D890UV, D878UV, D878UVII, D868UV, D168UV, D578UV. NXDN: D890UV.",
             kvSource: "Source",
             kvSourceV: '<a href="https://radioid.net/database/dumps">radioid.net</a> database dumps, rebuilt once a day',
             kvBuild: "Last build",
@@ -495,13 +512,13 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
             thRegion: "Region",
             thRecords: "Records",
             dl: "Download",
-            tr: "Turkey",
+            tr: "Türkiye",
             eu: "Europe",
             world: "World",
-            dlDmrTr: "Download DMR Turkey CSV",
+            dlDmrTr: "Download DMR Türkiye CSV",
             dlDmrEu: "Download DMR Europe CSV",
             dlDmrWorld: "Download DMR World CSV",
-            dlNxTr: "Download NXDN Turkey CSV",
+            dlNxTr: "Download NXDN Türkiye CSV",
             dlNxEu: "Download NXDN Europe CSV",
             dlNxWorld: "Download NXDN World CSV",
             ccH: "Lists by country",
@@ -511,32 +528,32 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
             ccAll: "Show all ({n} countries)",
             ccN: "{n} countries",
             ccNone: "No country by that name.",
-            importH: "How to import",
+            importH: "Loading a list into the radio",
             step1: "Download the CSV file for your region.",
             step2: "Open the AnyTone CPS software.",
             step3: "For DMR go to <strong>DMR &gt; Digital Contact List</strong>; for NXDN go to <strong>NX &gt; NX Digital Contact List</strong>.",
-            step4: "Use <strong>Tool &gt; Import</strong> and select the CSV file.",
+            step4: "Use <strong>Tool &gt; Import</strong> and select the CSV file. The CPS for the other models differs: <strong>Tool &gt; Import &gt; Digital Contact List</strong>.",
             step5: "Write the codeplug to the radio.",
             tmH: "Trademarks",
             tm1: "Brand, product, organisation and company names on this site are trademarks or registered trademarks of their respective owners and are used only for identification.",
             tm2: 'APRS<sup class="tm">®</sup> is a registered trademark of APRS Software and Bob Bruninga, WB4APR (SK), who created APRS and gave the hobby the protocol.',
-            tm3: "AnyTone, D890UV and D878UV may also be trademarks or registered trademarks of their owner. This project is not affiliated with, endorsed, approved or sponsored by any organisation or manufacturer named, including radioid.net. The licence grants no rights in these names.",
+            tm3: "AnyTone, D890UV, D878UV, D868UV, D168UV and D578UV may also be trademarks or registered trademarks of their owner. This project is not affiliated with, endorsed, approved or sponsored by any organisation or manufacturer named, including radioid.net. The licence grants no rights in these names.",
             discH: "Disclaimer",
             disc1: "The lists are compiled automatically from radioid.net's public database dumps. Names are transliterated to ASCII and shortened to 16 characters, so they can differ from the source, and the source may change without notice.",
-            disc2: "Accuracy and currency depend on radioid.net. Its terms govern the personal data in these lists; the lists are for amateur radio use only. AnyTone and D890UV are trademarks of their owner.",
+            disc2: "Accuracy and currency depend on radioid.net. Its terms govern the personal data in these lists; the lists are for amateur radio use only. AnyTone and its model names are trademarks of their owner.",
             disc3: "External links lead to third-party sites; this site is not responsible for their content.",
             disc4: "Information is provided \"as is\", without any warranty of accuracy, completeness or fitness for a particular purpose, and no liability is accepted for any damage arising from its use.",
             famTools: "Ham radio tools",
             famCoax: "Coax cables",
             famRep: "Repeaters",
             famExam: "Exam prep",
-            famContacts: "AnyTone contacts",
+            famContacts: "AnyTone contact lists",
             famLicence: 'Code MIT · data from <a href="https://radioid.net/">radioid.net</a>',
             famOp: 'Operated by <a href="https://www.qrz.com/db/TA3HX" rel="noopener">TA3HX</a>',
             famLegal: "Brand and product names belong to their owners; this site is not affiliated with any organisation or manufacturer. Information only, without warranty.",
             famLegalLink: "Trademarks and disclaimer",
-            cmpH: "On the radio's screen",
-            cmpSub: "The same call on two radios: radioid.net's file as it is on the left, this list on the right. The radio cannot show non-ASCII letters, and the raw file never shows the country. Radio IDs and callsigns are hidden.",
+            cmpH: "Raw list and this list, on the radio's screen",
+            cmpSub: "radioid.net's raw file on the left, this list on the right. Broken letters are fixed and the country shows. Identifying details are hidden.",
             cmpPrev: "Previous example",
             cmpNext: "Next example",
             cmpAlt: "Radio screen comparison",
@@ -548,26 +565,28 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="dark")m.cont
             d90: "3 months ago",
             thGap: "You are missing",
             gap: "at least <b>{n}</b>",
-            thOld: "D878UV (first gen)",
+            cap5: "Holds 500,000",
+            cap2: "Holds 200,000",
+            capNote: "PLUS, PRO and III versions hold the same as their base model: D878UV PLUS 200,000, D878UVII PLUS 500,000.",
             fitYes: "✓ fits",
             fitNo: "✕ too big",
             pct: "{n}%",
             rec: "{n} records",
-            fmH: "The DMR world in flags",
+            fmH: "How many DMR records does each country have?",
             fmSub: "One flag for each of {n} countries, placed as on the map: the bigger the flag, the more records. The smallest are drawn slightly larger so they can be seen.",
             fmPick: "Tap a flag to see its count.",
-            grH: "Countries over the years",
+            grH: "Countries ranked by DMR records, 2020 to today",
             grSub: "Where did today's top 10 countries by DMR records rank over the years?",
-            grLine: "Number of records",
+            grLine: "Number of DMR records",
             grUs: "USA, on its own scale",
             grToday: "Today",
             grPick: "Tap the chart for the counts on a date.",
             grSrc: 'Counts up to October 2026 come from the <a href="https://github.com/DMR-Database/database-beta">DMR-Database</a> archive, later ones from radioid.net.',
-            pvH: "DMR in Turkey, by province",
+            pvH: "DMR records in Türkiye, by province",
             pvSub: "One square per province. The city field gives the province for {n} of {t} records ({p}).",
             pvPick: "Tap a province to see its count.",
-            nmH: "The names you hear most",
-            nmSub: "First names in the DMR records; each callsign counted once."
+            nmH: "Most common names in the DMR records",
+            nmSub: "First names in the records; each callsign counted once."
         }
     };
 

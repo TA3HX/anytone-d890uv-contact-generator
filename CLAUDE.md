@@ -2,7 +2,7 @@
 
 Türkçe konuş. Kullanıcı Türkçe çalışıyor.
 
-AnyTone D890UV (ve D878UV) için [radioid.net](https://radioid.net) dökümlerinden ekran karakter
+AnyTone telsizleri (D890UV, D878UV, D878UVII, D868UV, D168UV, D578UV) için [radioid.net](https://radioid.net) dökümlerinden ekran karakter
 sınırına uygun DMR ve NXDN kişi listesi CSV'leri üretir. Depo: `TA3HRJ/anytone-d890uv-contact-generator`
 
 ## Çalıştırma

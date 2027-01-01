@@ -1,6 +1,6 @@
-# AnyTone D890UV Contact List Generator
+# AnyTone Contact List Generator
 
-Generate screen-character-compliant DMR and NXDN contact list CSV files for AnyTone D890UV (also compatible with D878UV) from [radioid.net](https://radioid.net) database dumps.
+Generate screen-character-compliant DMR and NXDN contact list CSV files for AnyTone radios from [radioid.net](https://radioid.net) database dumps.
 
 ## Download
 
@@ -16,11 +16,26 @@ anything yourself — just pick your region and import into the CPS.
 - **Regional filtering** — produces separate Turkey, Europe, and World files; DMR regions are
   selected by the MCC country code embedded in the Radio ID (`2xx` = Europe, `286` = Turkey),
   not by the free-text country name, so a spelling change at the source cannot silently drop records
-- **D890UV CPS compatible** — output format matches the CPS import/export format exactly
+- **AnyTone CPS compatible** — output format matches the D890UV CPS import/export format exactly; the
+  DMR file uses the contact list layout shared by the AnyTone CPS family
 - **Duplicate removal** — removes duplicate Radio ID entries
 - **Smart name truncation** — respects the 16-character display limit, avoids cutting words in half
 - **Refuses to publish bad data** — if a download is not valid CSV, or the record counts fall below
   80% of the previous run, the script exits with an error instead of overwriting good output
+
+## Supported radios
+
+| Radio | Lists | Digital contacts |
+|-------|-------|------------------|
+| D890UV | DMR, NXDN | 500,000 |
+| D878UVII, D878UVII PLUS | DMR | 500,000 |
+| D168UV | DMR | 500,000 |
+| D578UV, D578UVIII (all versions, including PRO and PLUS) | DMR | 500,000 |
+| D878UV, D878UV PLUS | DMR | 200,000 |
+| D868UV | DMR | 200,000 |
+
+The World DMR list is larger than 200,000 records, so it does not fit the last two; the Europe,
+Turkey and single-country lists do. Import has been tested on the D890UV only.
 
 ## Output Files
 
@@ -71,7 +86,7 @@ python -m pytest tests -q
 The tests cover the three things that break silently on the radio: the 16-character display
 limit, the exact CPS column layout, and the record-count guard.
 
-## Importing to D890UV
+## Importing (D890UV CPS)
 
 1. Open AnyTone CPS software
 2. Go to **DMR > Digital Contact List**
@@ -79,6 +94,8 @@ limit, the exact CPS column layout, and the record-count guard.
 4. Go to **NX > NX Digital Contact List**
 5. Use **Tool > Import** and select the NX CSV file
 6. Write the codeplug to the radio
+
+In the CPS for the other models the DMR file is imported with **Tool > Import > Digital Contact List**.
 
 ## Data Source
 
@@ -106,7 +123,7 @@ subject to its terms. The licence grants no rights in the trademarks named in th
 
 Brand, product, organisation and company names in this project are trademarks or registered
 trademarks of their respective owners and are used only for identification. APRS® is a
-registered trademark of APRS Software and Bob Bruninga, WB4APR (SK). AnyTone, D890UV and D878UV
+registered trademark of APRS Software and Bob Bruninga, WB4APR (SK). AnyTone and its model names
 may also be trademarks or registered trademarks of their owner. This project is not affiliated
 with, endorsed, approved or sponsored by any organisation or manufacturer named, including
 radioid.net.
